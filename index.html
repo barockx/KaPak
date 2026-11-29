@@ -767,7 +767,7 @@ body.kp-lock{overflow:hidden}
 .kp-ab-hero p{margin:6px 0 0;font:800 .7rem var(--f-body);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
 .kp-ab-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:1.4rem;line-height:1;cursor:pointer}
 .kp-ab-x:focus-visible{outline:3px solid var(--c-yellow);outline-offset:2px}
-.kp-ab-body{padding:6px 22px 20px}
+.kp-ab-body{padding:6px 22px 14px}.kp-ab-dl div:last-child{border-bottom:0}
 .kp-ab-dl{margin:0}
 .kp-ab-dl div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .kp-ab-dl dt{color:var(--muted);font-size:.86rem}.kp-ab-dl dd{margin:0;text-align:right;font-size:.9rem}
@@ -3992,13 +3992,7 @@ window.__buildPdf_p21=buildPdf;window.__p21={hitung:()=>{semua();return LAST},pa
         <div><dt>Versi aplikasi</dt><dd><b>2026.11.29</b></dd></div>
         <div><dt>Data aturan</dt><dd id="kp-ab-at">–</dd></div>
         <div><dt>Pembuat</dt><dd><b>Oktavianus Ra'sa</b></dd></div>
-        <div><dt>Tampilan</dt><dd id="kp-ab-mode">–</dd></div>
-        <div><dt>Situs</dt><dd><a href="https://barockx.github.io/KaPak/" target="_blank" rel="noopener">barockx.github.io/KaPak</a></dd></div>
-        <div><dt>Kode sumber</dt><dd><a href="https://github.com/barockx/KaPak" target="_blank" rel="noopener">github.com/barockx/KaPak</a></dd></div>
       </dl>
-      <h3>Menu</h3>
-      <ul class="kp-ab-menu"><li>Kalkulator PPh Badan</li><li>Kalkulator PPh OP</li><li>Kalkulator Penyusutan</li><li>Kalkulator PPh 21</li><li>Simulasi Dinamisasi PPh 25</li><li>Simulasi Permohonan Pengurangan</li><li>Kalkulator Sanksi</li></ul>
-      <p class="kp-ab-note">KaPak adalah alat bantu hitung, bukan aplikasi resmi Direktorat Jenderal Pajak. Cocokkan hasilnya dengan peraturan yang berlaku sebelum dipakai. Semua isian dan arsip tersimpan di perangkat ini dan tidak dikirim ke server.</p>
     </div>
   </div>
 </div>
@@ -4008,8 +4002,7 @@ window.__buildPdf_p21=buildPdf;window.__p21={hitung:()=>{semua();return LAST},pa
   function isi(){let A=null;try{A=window.__aturan_st&&window.__aturan_st()}catch(e){}
     const t=A&&A.tanggal?new Date(A.tanggal+"T00:00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"";
     document.getElementById("kp-ab-at").innerHTML=A?"<b>"+(A.versi||"-")+"</b>"+(t?"<br><small>diperbarui "+t+"</small>":""):"–";
-    const pasang=window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches;
-    document.getElementById("kp-ab-mode").textContent=(pasang?"Aplikasi terpasang":"Browser")+" · "+(navigator.onLine?"online":"offline")}
+}
   function buka(){back=document.activeElement;isi();ov.hidden=false;document.getElementById("kp-ab-x").focus()}
   function tutup(){ov.hidden=true;const b=document.getElementById("set-open");if(b)b.focus()}
   document.getElementById("kp-ab-x").addEventListener("click",tutup);
