@@ -328,7 +328,10 @@ input.auto{font-style:italic;color:var(--muted)}
 .p21-mode button small{display:block;font-weight:500;font-size:.78rem;color:var(--muted);margin-top:2px}
 .p21-mode button[aria-selected="true"]{border-color:var(--navy);background:color-mix(in srgb,var(--navy) 9%,var(--surface));box-shadow:inset 0 -3px 0 var(--navy)}
 .p21-mode button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-@media (max-width:640px){.p21-mode{flex-wrap:nowrap;gap:6px}.p21-mode button{flex:1 1 0;padding:8px 9px;font-size:.82rem;line-height:1.2}.p21-mode button small{display:none}}
+.p21-mode button{flex:1 1 170px}
+@media (max-width:640px){.p21-mode{gap:6px}.p21-mode button{flex:1 1 calc(50% - 6px);padding:8px 9px;font-size:.82rem;line-height:1.2}.p21-mode button small{display:none}}
+.p21-t td .x{border:0;background:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:0 6px}
+.p21-t td.p21-tag{font-size:.78rem;color:var(--muted)}
 .p21-t td.val,.p21-t th.r{white-space:nowrap}
 .p21-t tr.p21-off td{opacity:.45}
 .p21-t tr.p21-last td{background:var(--surface-2);font-weight:700}
@@ -1294,7 +1297,7 @@ body.kp-lock{overflow:hidden}
   <header class="top">
     <div>
       <h1>Kalkulator PPh 21</h1>
-      <p class="sub">Hitung PPh Pasal 21 sesuai PP 58 Tahun 2023 dan PMK 168 Tahun 2023: tarif efektif (TER) untuk Januari–November, penghitungan setahun dengan tarif Pasal 17 pada masa pajak terakhir, serta pemotongan untuk bukan pegawai dan pegawai harian.</p>
+      <p class="sub">Hitung PPh Pasal 21 sesuai PP 58 Tahun 2023 dan PMK 168 Tahun 2023: tarif efektif (TER) untuk Januari–November, penghitungan setahun dengan tarif Pasal 17 pada masa pajak terakhir, serta pemotongan untuk bukan pegawai, pegawai harian, dan pesangon atau JHT yang dibayar sekaligus (PP 68 Tahun 2009).</p>
       <div class="legend"><i></i> Sel kuning = isian. Angka lain dihitung otomatis.</div>
     </div>
     <div class="tools">
@@ -1310,7 +1313,9 @@ body.kp-lock{overflow:hidden}
   <div class="p21-mode" role="tablist" aria-label="Jenis penerima penghasilan">
     <button type="button" role="tab" data-mode="tetap" aria-selected="true">Pegawai tetap<small>gaji bulanan, setahun</small></button>
     <button type="button" role="tab" data-mode="bukan" aria-selected="false">Bukan pegawai<small>honor, komisi, jasa</small></button>
+    <button type="button" role="tab" data-mode="berkes" aria-selected="false">Bukan pegawai berkesinambungan<small>dibayar rutin, mis. agen, komisi bulanan</small></button>
     <button type="button" role="tab" data-mode="harian" aria-selected="false">Pegawai tidak tetap<small>upah harian / mingguan</small></button>
+    <button type="button" role="tab" data-mode="pesangon" aria-selected="false">Pesangon &amp; JHT<small>dibayar sekaligus / bertahap</small></button>
   </div>
   <div class="grid">
     <main>
@@ -1366,6 +1371,48 @@ body.kp-lock{overflow:hidden}
         <p class="hint-p">Bukan pegawai: PPh 21 = tarif Pasal 17 × 50% penghasilan bruto, dihitung untuk setiap pembayaran (PMK 168/2023).</p>
       </section>
       </div>
+      <!-- ===== bukan pegawai berkesinambungan ===== -->
+      <div data-sec="berkes" hidden>
+      <section class="card">
+        <h2><span class="k">A</span> Penerima</h2>
+        <div class="it-grid">
+          <div class="w2"><label for="p21_k-nama">Nama penerima</label><input type="text" class="txt" id="p21_k-nama" autocomplete="off"></div>
+          <div><label for="p21_k-jenis">Jenis penghasilan</label><input type="text" class="txt" id="p21_k-jenis" placeholder="mis. komisi agen asuransi"></div>
+          <div><label for="p21_k-rutin">Isi semua bulan dengan (Rp)</label><input type="text" id="p21_k-rutin" inputmode="numeric" placeholder="opsional"></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2><span class="k">B</span> Penghasilan dan PPh 21 per bulan</h2>
+        <div class="tscroll"><table class="t mtab p21-t" style="min-width:640px">
+          <thead><tr><th>Bulan</th><th class="r">Penghasilan bruto</th><th class="r">Dasar pemotongan (50%)</th><th class="r">Tarif efektif</th><th class="r">PPh 21</th></tr></thead>
+          <tbody id="p21_k-tb"></tbody><tfoot id="p21_k-tf"></tfoot>
+        </table></div>
+        <div class="tscroll"><table class="t p21-a" style="min-width:520px"><tbody id="p21_k-sum"></tbody></table></div>
+        <p class="hint-p">Sejak PMK 168/2023, bukan pegawai tidak lagi dibedakan antara berkesinambungan dan tidak. Setiap pembayaran dipotong tarif Pasal 17 × 50% penghasilan bruto masa itu, tanpa diakumulasikan dengan masa sebelumnya. Baris "bila dihitung kumulatif" hanya gambaran selisih yang bisa muncul saat penerima melaporkan SPT Tahunan.</p>
+      </section>
+      </div>
+      <!-- ===== pesangon ===== -->
+      <div data-sec="pesangon" hidden>
+      <section class="card">
+        <h2><span class="k">A</span> Penerima dan jenis pembayaran</h2>
+        <div class="it-grid">
+          <div class="w2"><label for="p21_ps-nama">Nama penerima</label><input type="text" class="txt" id="p21_ps-nama" autocomplete="off"></div>
+          <div class="w2"><label for="p21_ps-jenis">Jenis</label><select id="p21_ps-jenis">
+            <option value="pesangon">Uang pesangon (termasuk uang penghargaan masa kerja, penggantian hak, uang pisah)</option>
+            <option value="pensiun">Uang manfaat pensiun, THT, atau JHT yang dibayar sekaligus</option></select></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2><span class="k">B</span> Pembayaran</h2>
+        <div class="tscroll"><table class="t mtab p21-t" style="min-width:640px">
+          <thead><tr><th>Ke</th><th>Tahun dibayar</th><th class="r">Jumlah dibayar</th><th>Perlakuan</th><th class="r">PPh 21</th><th></th></tr></thead>
+          <tbody id="p21_ps-tb"></tbody><tfoot id="p21_ps-tf"></tfoot>
+        </table></div>
+        <div class="t-actions add-row"><button class="btn" type="button" id="p21_ps-add">+ Tambah pembayaran bertahap</button><span class="add-lab">Isi satu baris bila dibayar sekaligus.</span></div>
+        <div class="tscroll"><table class="t p21-a" style="min-width:520px"><tbody id="p21_ps-sum"></tbody></table></div>
+        <p class="hint-p" id="p21_ps-note"></p>
+      </section>
+      </div>
       <!-- ===== harian ===== -->
       <div data-sec="harian" hidden>
       <section class="card">
@@ -1390,7 +1437,8 @@ body.kp-lock{overflow:hidden}
           <li>Tarif Pasal 17: 5% sampai Rp60 juta; 15% di atas Rp60 juta–Rp250 juta; 25% di atas Rp250 juta–Rp500 juta; 30% di atas Rp500 juta–Rp5 miliar; 35% di atas Rp5 miliar.</li>
           <li>Pegawai yang mulai bekerja setelah Januari atau berhenti sebelum Desember: penghasilan tidak disetahunkan, kecuali kewajiban pajak subjektifnya baru dimulai atau berakhir di tengah tahun (centang "Disetahunkan").</li>
           <li>Anggota dewan komisaris atau pengawas yang bukan pegawai tetap juga dipotong dengan TER bulanan.</li>
-          <li>Belum dicakup: tunjangan PPh (gross-up), pesangon dan uang pensiun sekaligus (PPh final), peserta kegiatan, dan mantan pegawai.</li>
+          <li>Pesangon (PP 68/2009): final 0% sampai Rp50 juta, 5% di atas Rp50 juta–Rp100 juta, 15% di atas Rp100 juta–Rp500 juta, 25% di atas Rp500 juta. Uang manfaat pensiun, THT, atau JHT sekaligus: 0% sampai Rp50 juta dan 5% di atasnya. Pembayaran bertahap dalam 2 tahun kalender dihitung kumulatif; bagian yang dibayar pada tahun ketiga dan seterusnya memakai tarif Pasal 17.</li>
+          <li>Belum dicakup: tunjangan PPh (gross-up), peserta kegiatan, dan mantan pegawai.</li>
         </ul>
       </section>
     </main>
@@ -3794,7 +3842,7 @@ const THN=new Date().getFullYear();
 $("tahun").innerHTML=Array.from({length:6},(_,i)=>THN+1-i).filter(y=>y>=2024).map(y=>`<option value="${y}">${y}</option>`).join("");
 $("m1").innerHTML=BLN.map((b,i)=>`<option value="${i+1}">${b}</option>`).join("");$("m2").innerHTML=$("m1").innerHTML;
 const COLS=["gaji","lain","bonus","premi","iuran"];
-function baru(){return {mode:"tetap",nama:"",npwp:"",tahun:String(Math.max(2024,THN)),ptkp:"TK/0",m1:"1",m2:"12",r:{gaji:0,premi:0,iuran:0},b:Array.from({length:12},()=>({gaji:null,lain:0,bonus:0,premi:null,iuran:null})),bn:{nama:"",jenis:"",bruto:0},hr:{nama:"",upah:0,hari:0}}}
+function baru(){return {mode:"tetap",nama:"",npwp:"",tahun:String(Math.max(2024,THN)),ptkp:"TK/0",m1:"1",m2:"12",r:{gaji:0,premi:0,iuran:0},b:Array.from({length:12},()=>({gaji:null,lain:0,bonus:0,premi:null,iuran:null})),bn:{nama:"",jenis:"",bruto:0},hr:{nama:"",upah:0,hari:0},bk:{nama:"",jenis:"",b:Array(12).fill(0)},ps:{nama:"",jenis:"pesangon",p:[{th:String(THN),j:0}]}}}
 let S=baru();
 const val=(i,k)=>{const c=S.b[i][k];return c==null?(S.r[k]||0):c};
 /* ---------- hitung pegawai tetap ---------- */
@@ -3847,6 +3895,12 @@ function ringkas(c){const m=S.mode;const L=$("s-lines");let pill,big,hint,cls="n
   else if(m==="bukan"){const b=S.bn.bruto,dpp=Math.floor(b*0.5),P=pasal17(dpp);$("s-year").textContent="Bukan pegawai";$("s-wp").textContent=S.bn.nama||"Penerima";$("s-sub").textContent=S.bn.jenis||"PMK 168/2023";
     L.innerHTML=[["Penghasilan bruto",rp(b)],["Dasar pemotongan (50%)",rp(dpp)],["Tarif efektif",b?pct(P.t/b*100):"–"]].map(([a,b])=>`<div class="sl"><span>${a}</span><span>${b}</span></div>`).join("");
     pill="PPh 21 dipotong";big=rp(P.t);cls=P.t?"due":"nil";hint="Tarif Pasal 17 × 50% penghasilan bruto."}
+  else if(m==="berkes"){const K=berkes();$("s-year").textContent="Bukan pegawai berkesinambungan";$("s-wp").textContent=S.bk.nama||"Penerima";$("s-sub").textContent=S.bk.jenis||"PMK 168/2023";
+    L.innerHTML=[["Penghasilan bruto setahun",rp(K.tb)],["Jumlah pembayaran",String(K.n)+" bulan"],["Bila dihitung kumulatif",rp(K.kum)]].map(([a,b])=>`<div class="sl"><span>${a}</span><span>${b}</span></div>`).join("");
+    pill="PPh 21 dipotong setahun";big=rp(K.tp);cls=K.tp?"due":"nil";hint="Setiap bulan: tarif Pasal 17 × 50% penghasilan bruto bulan itu."}
+  else if(m==="pesangon"){const Q=pesangon();$("s-year").textContent=S.ps.jenis==="pesangon"?"Pesangon":"Manfaat pensiun / JHT";$("s-wp").textContent=S.ps.nama||"Penerima";$("s-sub").textContent="PP 68/2009";
+    L.innerHTML=[["Jumlah dibayar",rp(Q.tot)],["PPh 21 final",rp(Q.fin)],["PPh 21 tidak final (tahun ke-3 dst.)",rp(Q.nf)]].map(([a,b])=>`<div class="sl"><span>${a}</span><span>${b}</span></div>`).join("");
+    pill="PPh 21 dipotong";big=rp(Q.fin+Q.nf);cls=Q.fin+Q.nf?"due":"nil";hint=Q.tot?"Diterima bersih "+rp(Q.tot-Q.fin-Q.nf)+".":"Isi jumlah yang dibayarkan."}
   else{const H=harian();$("s-year").textContent="Pegawai tidak tetap";$("s-wp").textContent=S.hr.nama||"Pegawai";$("s-sub").textContent=H.cara;
     L.innerHTML=[["Upah per hari",rp(S.hr.upah)],["Jumlah hari",String(S.hr.hari||0)],["Penghasilan bruto",rp(H.bruto)]].map(([a,b])=>`<div class="sl"><span>${a}</span><span>${b}</span></div>`).join("");
     pill="PPh 21 dipotong";big=rp(H.pph);cls=H.pph?"due":"nil";hint=H.cara}
@@ -3865,14 +3919,51 @@ function baca(){S.nama=$("nama").value;S.npwp=$("npwp").value;S.tahun=$("tahun")
   if(+S.m2<+S.m1){S.m2=S.m1;$("m2").value=S.m2}
   for(const k of ["gaji","premi","iuran"]){const e=$("r-"+k);if(document.activeElement===e)S.r[k]=parse(e.value)}
   S.bn.nama=$("b-nama").value;S.bn.jenis=$("b-jenis").value;S.bn.bruto=parse($("b-bruto").value);
-  S.hr.nama=$("h-nama").value;S.hr.upah=parse($("h-upah").value);S.hr.hari=parse($("h-hari").value)}
-function semua(){baca();upd();bukanOut();harianOut()}
+  S.hr.nama=$("h-nama").value;S.hr.upah=parse($("h-upah").value);S.hr.hari=parse($("h-hari").value);
+  S.bk.nama=$("k-nama").value;S.bk.jenis=$("k-jenis").value;S.ps.nama=$("ps-nama").value;S.ps.jenis=$("ps-jenis").value}
+function berkes(){const rows=S.bk.b.map((b,i)=>{const dpp=Math.floor(b*0.5),P=pasal17(dpp);return {i,b,dpp,p:P.t,r:b?P.t/b*100:0}});
+  const tb=rows.reduce((s,x)=>s+x.b,0),tp=rows.reduce((s,x)=>s+x.p,0),kum=pasal17(Math.floor(tb*0.5)).t;return {rows,tb,tp,kum,n:rows.filter(x=>x.b).length}}
+function berkesTabel(){$("k-tb").innerHTML=BLN.map((b,i)=>`<tr data-i="${i}"><td>${b}</td><td><input type="text" inputmode="numeric" aria-label="Penghasilan bruto ${b}"></td><td class="val"></td><td class="val"></td><td class="val"></td></tr>`).join("")}
+function berkesOut(){const K=berkes();[...$("k-tb").rows].forEach((tr,i)=>{const x=K.rows[i];const e=tr.querySelector("input");if(document.activeElement!==e)e.value=x.b?x.b.toLocaleString("id-ID"):"";
+    tr.cells[2].textContent=x.b?fmt(x.dpp):"";tr.cells[3].textContent=x.b?pct(x.r):"";tr.cells[4].textContent=x.b?fmt(x.p):""});
+  $("k-tf").innerHTML=`<tr><td>Jumlah</td><td class="val">${fmt(K.tb)}</td><td class="val">${fmt(Math.floor(K.tb*.5))}</td><td></td><td class="val">${fmt(K.tp)}</td></tr>`;
+  $("k-sum").innerHTML=baris("Penghasilan bruto setahun",fmt(K.tb))+baris("PPh 21 dipotong setahun (tidak kumulatif, PMK 168/2023)",fmt(K.tp),"tot")+
+    baris("Gambaran: PPh bila 50% penghasilan setahun dihitung kumulatif",fmt(K.kum))+baris("Selisih yang mungkin muncul di SPT Tahunan penerima",fmt(K.kum-K.tp))}
+$("k-tb").addEventListener("input",e=>{if(e.target.tagName!=="INPUT")return;S.bk.b[+e.target.closest("tr").dataset.i]=parse(e.target.value);semua()});
+$("k-tb").addEventListener("focusout",e=>{if(e.target.tagName==="INPUT"){const n=parse(e.target.value);e.target.value=n?n.toLocaleString("id-ID"):""}});
+$("k-tb").addEventListener("focusin",e=>{if(e.target.tagName==="INPUT"){const n=parse(e.target.value);e.target.value=n?String(n):""}});
+$("k-rutin").addEventListener("change",()=>{const n=parse($("k-rutin").value);if(!n)return;S.bk.b=Array(12).fill(n);$("k-rutin").value="";semua();toast("Semua bulan diisi "+rp(n))});
+const LPS={pesangon:[[50e6,0],[100e6,5],[500e6,15],[Infinity,25]],pensiun:[[50e6,0],[Infinity,5]]};
+function lapis(L,x){let lo=0,t=0;const rinci=[];for(const [hi,r] of L){if(x<=lo)break;const b=Math.min(x,hi)-lo;t+=b*r/100;rinci.push([b,r,b*r/100]);lo=hi}return {t:Math.floor(t),rinci}}
+function pesangon(){const L=LPS[S.ps.jenis]||LPS.pesangon;const ps=S.ps.p.map((x,i)=>({i,th:+x.th||0,j:x.j||0}));
+  const y0=Math.min(...ps.filter(x=>x.j&&x.th).map(x=>x.th).concat([Infinity]));let cum=0,fin=0,nf=0,totF=0;
+  const rows=ps.map(x=>{if(!x.j)return {...x,cara:"",p:0};if(!x.th||x.th<=y0+1){const a=lapis(L,cum).t,b=lapis(L,cum+x.j).t;cum+=x.j;totF+=x.j;fin+=b-a;return {...x,cara:"Final, kumulatif",p:b-a}}
+    const P=pasal17(x.j);nf+=P.t;return {...x,cara:"Tahun ke-3 dst.: tarif Pasal 17",p:P.t}});
+  return {rows,fin,nf,tot:ps.reduce((s,x)=>s+x.j,0),totF,L,y0}}
+function pesangonTabel(){$("ps-tb").innerHTML=S.ps.p.map((x,i)=>`<tr data-i="${i}"><td>${i+1}</td><td><input type="text" inputmode="numeric" data-k="th" maxlength="4" aria-label="Tahun pembayaran ${i+1}" style="min-width:80px"></td><td><input type="text" inputmode="numeric" data-k="j" aria-label="Jumlah pembayaran ${i+1}"></td><td class="p21-tag"></td><td class="val"></td><td>${S.ps.p.length>1?'<button type="button" class="x" aria-label="Hapus pembayaran">×</button>':""}</td></tr>`).join("")}
+function pesangonOut(){const Q=pesangon();if($("ps-tb").rows.length!==S.ps.p.length)pesangonTabel();
+  [...$("ps-tb").rows].forEach((tr,i)=>{const x=Q.rows[i];tr.querySelectorAll("input").forEach(e=>{if(document.activeElement===e)return;const v=S.ps.p[i][e.dataset.k];e.value=e.dataset.k==="j"?(v?Number(v).toLocaleString("id-ID"):""):(v||"")});
+    tr.cells[3].textContent=x.cara;tr.cells[4].textContent=x.j?fmt(x.p):""});
+  $("ps-tf").innerHTML=`<tr><td></td><td>Jumlah</td><td class="val">${fmt(Q.tot)}</td><td></td><td class="val">${fmt(Q.fin+Q.nf)}</td><td></td></tr>`;
+  let h=baris("Jumlah dibayar dalam 2 tahun kalender pertama (final)",fmt(Q.totF));lapis(Q.L,Q.totF).rinci.forEach(([b,r,p])=>{h+=baris(`${r}% × ${fmt(b)}`,fmt(p))});
+  h+=baris("PPh 21 final",fmt(Q.fin),"tot");if(Q.nf)h+=baris("PPh 21 tidak final atas pembayaran tahun ke-3 dst. (tarif Pasal 17)",fmt(Q.nf),"tot");
+  h+=baris("Jumlah PPh 21 dipotong",fmt(Q.fin+Q.nf),"tot")+baris("Diterima bersih",fmt(Q.tot-Q.fin-Q.nf));$("ps-sum").innerHTML=h;
+  $("ps-note").textContent=S.ps.jenis==="pesangon"?"Tarif final PP 68/2009: 0% sampai Rp50 juta; 5% di atas Rp50 juta sampai Rp100 juta; 15% di atas Rp100 juta sampai Rp500 juta; 25% di atas Rp500 juta. Pembayaran bertahap dalam 2 tahun kalender dianggap dibayar sekaligus (tarif diterapkan atas jumlah kumulatif); bagian yang dibayar pada tahun ketiga dan seterusnya dipotong dengan tarif Pasal 17 atas jumlah bruto."
+    :"Tarif final PP 68/2009 untuk uang manfaat pensiun, THT, atau JHT yang dibayar sekaligus: 0% sampai Rp50 juta dan 5% di atas Rp50 juta."}
+$("ps-tb").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const i=+e.target.closest("tr").dataset.i;S.ps.p[i][k]=k==="j"?parse(e.target.value):e.target.value.replace(/\D/g,"").slice(0,4);semua()});
+$("ps-tb").addEventListener("focusout",e=>{if(e.target.dataset.k==="j"){const n=parse(e.target.value);e.target.value=n?n.toLocaleString("id-ID"):""}});
+$("ps-tb").addEventListener("focusin",e=>{if(e.target.dataset.k==="j"){const n=parse(e.target.value);e.target.value=n?String(n):""}});
+$("ps-tb").addEventListener("click",e=>{const b=e.target.closest(".x");if(!b)return;S.ps.p.splice(+b.closest("tr").dataset.i,1);pesangonTabel();semua()});
+$("ps-add").addEventListener("click",()=>{const last=S.ps.p[S.ps.p.length-1];S.ps.p.push({th:String((+last.th||THN)+1),j:0});pesangonTabel();semua();$("ps-tb").rows[S.ps.p.length-1].querySelector('[data-k="j"]').focus()});
+$("ps-jenis").addEventListener("change",()=>{S.ps.jenis=$("ps-jenis").value;semua()});
+function semua(){baca();upd();bukanOut();harianOut();berkesOut();pesangonOut()}
 function tulis(){$("nama").value=S.nama||"";$("npwp").value=S.npwp||"";$("tahun").value=S.tahun;$("ptkp").value=S.ptkp;$("m1").value=S.m1;$("m2").value=S.m2;$("setahun").checked=!!S.setahun;
   for(const k of ["gaji","premi","iuran"])$("r-"+k).value=S.r[k]?S.r[k].toLocaleString("id-ID"):"";
   $("b-nama").value=S.bn.nama||"";$("b-jenis").value=S.bn.jenis||"";$("b-bruto").value=S.bn.bruto?S.bn.bruto.toLocaleString("id-ID"):"";
-  $("h-nama").value=S.hr.nama||"";$("h-upah").value=S.hr.upah?S.hr.upah.toLocaleString("id-ID"):"";$("h-hari").value=S.hr.hari||"";mode(S.mode,true)}
+  $("h-nama").value=S.hr.nama||"";$("h-upah").value=S.hr.upah?S.hr.upah.toLocaleString("id-ID"):"";$("h-hari").value=S.hr.hari||"";
+  $("k-nama").value=S.bk.nama||"";$("k-jenis").value=S.bk.jenis||"";$("ps-nama").value=S.ps.nama||"";$("ps-jenis").value=S.ps.jenis||"pesangon";pesangonTabel();mode(S.mode,true)}
 const NUM=["r-gaji","r-premi","r-iuran","b-bruto","h-upah"];
-for(const id of ["nama","npwp","b-nama","b-jenis","h-nama","h-hari",...NUM])$(id).addEventListener("input",semua);
+for(const id of ["nama","npwp","b-nama","b-jenis","h-nama","h-hari","k-nama","k-jenis","ps-nama",...NUM])$(id).addEventListener("input",semua);
 for(const id of ["tahun","ptkp","m1","m2","setahun"])$(id).addEventListener("change",semua);
 for(const id of NUM){const e=$(id);e.addEventListener("focusout",()=>{const n=parse(e.value);e.value=n?n.toLocaleString("id-ID"):""});e.addEventListener("focusin",()=>{const n=parse(e.value);e.value=n?String(n):""})}
 function mode(m,diam){S.mode=m;document.querySelectorAll("#panel-p21 .p21-mode [data-mode]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.mode===m)));
@@ -3881,20 +3972,25 @@ document.querySelectorAll("#panel-p21 .p21-mode [data-mode]").forEach(b=>b.addEv
 function simpan(){clearTimeout(saveT);try{localStorage.setItem(KEY,JSON.stringify(S));$("save-state").textContent="Tersimpan otomatis di perangkat ini"}catch(e){}}
 window.addEventListener("pagehide",simpan);
 const CONTOH=()=>{const s=baru();Object.assign(s,{nama:"Budi Santoso (contoh)",tahun:"2025",ptkp:"K/1",r:{gaji:12000000,premi:120000,iuran:240000}});
-  s.b[2].bonus=12000000;s.b[5].lain=1500000;s.b[11].bonus=6000000;s.bn={nama:"Narasumber pelatihan (contoh)",jenis:"Honorarium narasumber",bruto:15000000};s.hr={nama:"Pekerja harian (contoh)",upah:600000,hari:20};return s};
+  s.b[2].bonus=12000000;s.b[5].lain=1500000;s.b[11].bonus=6000000;s.bn={nama:"Narasumber pelatihan (contoh)",jenis:"Honorarium narasumber",bruto:15000000};s.hr={nama:"Pekerja harian (contoh)",upah:600000,hari:20};
+  s.bk={nama:"Agen asuransi (contoh)",jenis:"Komisi agen",b:[8e6,9.5e6,7e6,12e6,10e6,8.5e6,15e6,9e6,11e6,10e6,13e6,18e6]};
+  s.ps={nama:"Pegawai purna tugas (contoh)",jenis:"pesangon",p:[{th:"2025",j:150000000},{th:"2026",j:100000000}]};return s};
 $("btn-example").addEventListener("click",()=>{const m=S.mode;S=CONTOH();S.mode=m;tulis();semua();toast("Contoh dimuat (data fiktif)")});
 $("btn-clear").addEventListener("click",()=>{const m=S.mode;S=baru();S.mode=m;tulis();semua();toast("Isian dikosongkan")});
 $("btn-copy").addEventListener("click",()=>{const c=LAST;let L=[];
   if(S.mode==="tetap"){L=[`PPh 21 ${S.nama||"pegawai"} tahun ${S.tahun} (${S.ptkp}, TER ${c.kat})`];c.rows.filter(x=>x.aktif).forEach(x=>L.push(`${BLN[x.i]}: bruto ${rp(x.br)}, ${x.last?"Pasal 17 (masa terakhir)":"TER "+pct(x.r)}, PPh 21 ${rp(x.p)}`));
     L.push(`Setahun: bruto ${rp(c.totB)}, biaya jabatan ${rp(c.bj)}, iuran ${rp(c.totI)}, neto ${rp(c.neto)}, PTKP ${rp(c.pt)}, PKP ${rp(c.pkp)}, PPh 21 setahun ${rp(c.P.t)}, dipotong TER ${rp(c.totP)}, masa ${BLN[c.m2-1]} ${rp(c.des)}`)}
-  else L=[$("s-year").textContent+": "+$("s-wp").textContent,...[...$(S.mode==="bukan"?"b-out":"h-out").rows].map(r=>r.cells[0].textContent+": "+r.cells[1].textContent)];
+  else{const OUT={bukan:"b-out",harian:"h-out",berkes:"k-sum",pesangon:"ps-sum"};L=[$("s-year").textContent+": "+$("s-wp").textContent];
+    if(S.mode==="berkes")berkes().rows.filter(x=>x.b).forEach(x=>L.push(`${BLN[x.i]}: bruto ${rp(x.b)}, PPh 21 ${rp(x.p)}`));
+    if(S.mode==="pesangon")pesangon().rows.filter(x=>x.j).forEach(x=>L.push(`Pembayaran ${x.i+1} (${x.th}): ${rp(x.j)}, ${x.cara}, PPh 21 ${rp(x.p)}`));
+    L.push(...[...$(OUT[S.mode]).rows].map(r=>r.cells[0].textContent+": "+r.cells[1].textContent))}
   navigator.clipboard.writeText(L.join("\n")).then(()=>toast("Rincian disalin")).catch(()=>toast("Gagal menyalin"))});
 /* ---------- PDF ---------- */
 function buildPdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Error("Pustaka PDF gagal dimuat");semua();const c=LAST;
   const land=S.mode==="tetap";const doc=new J({unit:"mm",format:"a4",orientation:land?"landscape":"portrait"});const W=land?297:210,H=land?210:297,M=14,NAVY=[31,78,120];
   const A=t=>String(t??"").replace(/[−–—]/g,"-").replace(/×/g,"x").replace(/≤/g,"<=").replace(/·/g,"-");const f=n=>A(fmt(n));
   const tgl=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-  const judul=S.mode==="tetap"?`PENGHITUNGAN PPh PASAL 21 PEGAWAI TETAP TAHUN ${S.tahun}`:S.mode==="bukan"?"PENGHITUNGAN PPh PASAL 21 BUKAN PEGAWAI":"PENGHITUNGAN PPh PASAL 21 PEGAWAI TIDAK TETAP";
+  const judul=S.mode==="tetap"?`PENGHITUNGAN PPh PASAL 21 PEGAWAI TETAP TAHUN ${S.tahun}`:({bukan:"PENGHITUNGAN PPh PASAL 21 BUKAN PEGAWAI",berkes:"PENGHITUNGAN PPh PASAL 21 BUKAN PEGAWAI (BERKESINAMBUNGAN)",harian:"PENGHITUNGAN PPh PASAL 21 PEGAWAI TIDAK TETAP",pesangon:S.ps.jenis==="pesangon"?"PENGHITUNGAN PPh PASAL 21 ATAS UANG PESANGON":"PENGHITUNGAN PPh PASAL 21 ATAS MANFAAT PENSIUN / THT / JHT SEKALIGUS"})[S.mode];
   doc.setFillColor(...NAVY);doc.rect(M,M,W-2*M,10,"F");doc.setTextColor(255);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text(A(judul),W/2,M+6.8,{align:"center"});doc.setTextColor(0);
   doc.setFont("helvetica","normal");doc.setFontSize(9.5);let y=M+16;
   const st={theme:"grid",margin:{left:M,right:M,bottom:16},styles:{font:"helvetica",fontSize:8.5,cellPadding:1.5,lineColor:[170,170,170],lineWidth:.15,textColor:20},headStyles:{fillColor:NAVY,textColor:255,fontStyle:"bold",halign:"center"}};
@@ -3906,9 +4002,15 @@ function buildPdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Err
       columnStyles:{0:{cellWidth:38},1:{halign:"right"},2:{halign:"right"},3:{halign:"right"},4:{halign:"right"},5:{halign:"right"},6:{halign:"right",cellWidth:18},7:{halign:"right"},8:{halign:"right"}}});
     y=doc.lastAutoTable.finalY+6;if(y>150){doc.addPage();y=M}doc.setFont("helvetica","bold");doc.text("Penghitungan setahun (masa pajak terakhir)",M,y);doc.setFont("helvetica","normal");
     tabA([...$("ann").rows],y+2)}
+  else if(S.mode==="berkes"){doc.text(A(`Nama penerima: ${S.bk.nama||"-"}${S.bk.jenis?"    Jenis penghasilan: "+S.bk.jenis:""}`),M,y);const K=berkes();
+    doc.autoTable({...st,startY:y+3,head:[["Bulan","Penghasilan bruto","Dasar pemotongan (50%)","Tarif efektif","PPh 21"]],body:[...K.rows.filter(x=>x.b).map(x=>[BLN[x.i],f(x.b),f(x.dpp),A(pct(x.r)),f(x.p)]),["Jumlah",f(K.tb),f(Math.floor(K.tb*.5)),"",f(K.tp)].map(v=>({content:v,styles:{fontStyle:"bold",fillColor:[242,242,242]}}))],columnStyles:{1:{halign:"right"},2:{halign:"right"},3:{halign:"right"},4:{halign:"right"}}});
+    tabA([...$("k-sum").rows],doc.lastAutoTable.finalY+4)}
+  else if(S.mode==="pesangon"){doc.text(A(`Nama penerima: ${S.ps.nama||"-"}`),M,y);const Q=pesangon();
+    doc.autoTable({...st,startY:y+3,head:[["Ke","Tahun dibayar","Jumlah dibayar","Perlakuan","PPh 21"]],body:Q.rows.filter(x=>x.j).map(x=>[String(x.i+1),String(x.th||"-"),f(x.j),A(x.cara),f(x.p)]),columnStyles:{0:{cellWidth:12,halign:"center"},2:{halign:"right"},4:{halign:"right"}}});
+    tabA([...$("ps-sum").rows],doc.lastAutoTable.finalY+4)}
   else{const nm=S.mode==="bukan"?S.bn.nama:S.hr.nama;doc.text(A(`Nama penerima: ${nm||"-"}${S.mode==="bukan"&&S.bn.jenis?"    Jenis penghasilan: "+S.bn.jenis:""}`),M,y);tabA([...$(S.mode==="bukan"?"b-out":"h-out").rows],y+3)}
   y=doc.lastAutoTable.finalY+6;doc.setFontSize(8.5);
-  const dh=["PP Nomor 58 Tahun 2023 tentang Tarif Pemotongan PPh Pasal 21 atas Penghasilan sehubungan dengan Pekerjaan, Jasa, atau Kegiatan Wajib Pajak Orang Pribadi.","PMK Nomor 168 Tahun 2023 tentang Petunjuk Pelaksanaan Pemotongan Pajak atas Penghasilan sehubungan dengan Pekerjaan, Jasa, atau Kegiatan Orang Pribadi.","Pasal 17 ayat (1) huruf a dan Pasal 21 UU PPh s.t.d.t.d. UU No. 7 Tahun 2021 (HPP)."];
+  const dh=["PP Nomor 58 Tahun 2023 tentang Tarif Pemotongan PPh Pasal 21 atas Penghasilan sehubungan dengan Pekerjaan, Jasa, atau Kegiatan Wajib Pajak Orang Pribadi.","PMK Nomor 168 Tahun 2023 tentang Petunjuk Pelaksanaan Pemotongan Pajak atas Penghasilan sehubungan dengan Pekerjaan, Jasa, atau Kegiatan Orang Pribadi.","Pasal 17 ayat (1) huruf a dan Pasal 21 UU PPh s.t.d.t.d. UU No. 7 Tahun 2021 (HPP)."];if(S.mode==="pesangon")dh.unshift("PP Nomor 68 Tahun 2009 tentang Tarif PPh Pasal 21 atas Penghasilan berupa Uang Pesangon, Uang Manfaat Pensiun, Tunjangan Hari Tua, dan Jaminan Hari Tua yang Dibayarkan Sekaligus; PMK Nomor 16/PMK.03/2010.");
   if(y>H-40){doc.addPage();y=M}doc.setFont("helvetica","bold");doc.text("Dasar Hukum:",M,y);doc.setFont("helvetica","normal");y+=4.5;
   for(const t of dh){const l=doc.splitTextToSize("- "+t,W-2*M);if(y+l.length*3.8>H-18){doc.addPage();y=M}doc.text(l,M,y);y+=l.length*3.8}
   if(window.__pphSign)y=window.__pphSign(doc,y);
@@ -3916,7 +4018,7 @@ function buildPdf(){const J=window.jspdf&&window.jspdf.jsPDF;if(!J)throw new Err
   return doc}
 let downloads=null;(async()=>{try{if(window.claude&&window.claude.use)downloads=await window.claude.use("downloads")}catch(e){}})();
 $("btn-print").addEventListener("click",async()=>{const btn=$("btn-print");btn.disabled=true;
-  try{const name=`PPh 21 ${S.mode==="tetap"?(S.nama||"pegawai")+" "+S.tahun:S.mode==="bukan"?(S.bn.nama||"bukan pegawai"):(S.hr.nama||"pegawai harian")}.pdf`.replace(/[\\\/:*?"<>|]/g,"");
+  try{const name=`PPh 21 ${S.mode==="tetap"?(S.nama||"pegawai")+" "+S.tahun:({bukan:S.bn.nama||"bukan pegawai",berkes:S.bk.nama||"bukan pegawai berkesinambungan",harian:S.hr.nama||"pegawai harian",pesangon:"pesangon "+(S.ps.nama||"")})[S.mode]}.pdf`.replace(/[\\\/:*?"<>|]/g,"");
     if(!downloads){window.__pphLocal(buildPdf(),name,true,toast);return}
     const doc=buildPdf();try{doc.autoPrint({variant:"non-conform"})}catch(e){doc.autoPrint()}
     await downloads.save({filename:name,data:doc.output("blob")});toast("File siap print disimpan. Buka file tersebut, dialog print muncul otomatis.")}
@@ -3924,7 +4026,7 @@ $("btn-print").addEventListener("click",async()=>{const btn=$("btn-print");btn.d
   finally{btn.disabled=false}});
 let sv=null;try{sv=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
 S=sv&&sv.b&&sv.b.length===12?Object.assign(baru(),sv):CONTOH();
-tabel();tulis();semua();
+tabel();berkesTabel();tulis();semua();
 window.__buildPdf_p21=buildPdf;window.__p21={hitung:()=>{semua();return LAST},pasal17,ter,set:s=>{S=Object.assign(baru(),s);tulis();semua()}};
 })();
 </script>
