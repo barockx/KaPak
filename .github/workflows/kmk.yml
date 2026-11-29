@@ -1,0 +1,31 @@
+name: Perbarui tarif KMK
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # setiap hari pukul 09.17 WITA
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  kmk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambil tarif KMK terbaru
+        run: python tools/update_kmk.py
+      - name: Simpan bila ada perubahan
+        run: |
+          git config user.name "kapak-bot"
+          git config user.email "kapak-bot@users.noreply.github.com"
+          git add aturan.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+          else
+            git commit -m "Perbarui tarif bunga KMK"
+            git push
+          fi
