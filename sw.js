@@ -1,5 +1,5 @@
 /* KaPak service worker: aplikasi tetap jalan tanpa internet dan selalu memakai versi terbaru saat online. */
-const APP = "kapak-app-v1";
+const APP = "kapak-app-v2";
 const EXT = "kapak-ext-v1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./aturan.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon-32.png",

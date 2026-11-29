@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KaPak Kalkulator Pajak</title>
-<meta name="theme-color" content="#e60012">
+<meta name="theme-color" content="#1f4e78">
 <meta name="description" content="KaPak – Kalkulator Pajak: PPh Badan dan Orang Pribadi, penyusutan, angsuran PPh 25, simulasi STP, dan direktori aturan perpajakan.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
@@ -635,8 +635,8 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 
 <script>
 (function(){var r=document.documentElement;window.__hostTheme=r.getAttribute("data-theme");
-  try{var s=localStorage.getItem("pph-skin")||"ceria";if(s!=="ceria")r.setAttribute("data-skin",s);
-    var m=localStorage.getItem("pph-mode");if(m==="light"||m==="dark")r.setAttribute("data-theme",m);}catch(e){}})();
+  try{var s=localStorage.getItem("pph-skin")||"klasik";if(s!=="ceria")r.setAttribute("data-skin",s);
+    var m=localStorage.getItem("pph-mode")||"light";if(m==="light"||m==="dark")r.setAttribute("data-theme",m);}catch(e){}})();
 </script>
 <style>
 /* ===== header KaPak ===== */
@@ -4072,7 +4072,7 @@ window.__arsip={simpan,buka,hapus,refresh,list:()=>cache,backend:()=>backend&&ba
 (function(){
   const r=document.documentElement, pop=document.getElementById("tema-pop"), btn=document.getElementById("tema-open");
   const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}}, put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-  function apply(){const s=get("pph-skin","ceria"),m=get("pph-mode","auto");
+  function apply(){const s=get("pph-skin","klasik"),m=get("pph-mode","light");
     if(s==="ceria")r.removeAttribute("data-skin");else r.setAttribute("data-skin",s);
     if(m==="light"||m==="dark")r.setAttribute("data-theme",m);
     else if(window.__hostTheme)r.setAttribute("data-theme",window.__hostTheme);else r.removeAttribute("data-theme");
