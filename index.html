@@ -681,6 +681,59 @@ details.kop summary{color:var(--c-blue);font-weight:800}
   .kp-meta{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.kp-meta::-webkit-scrollbar{display:none}
   .kp-chip{font-size:.76rem}}
 @media print{.kp-bg,.kp-meta{display:none!important}}
+/* ===== menu mengambang ===== */
+.kp-nav{display:none}
+.kp-cur{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+.kp-curt{display:flex;flex-direction:column;min-width:0;color:var(--navy-ink)}
+.kp-curt span{font:800 .66rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.kp-curt b{font:800 1.3rem var(--f-display,var(--f-body));line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp-curb{display:inline-flex;align-items:center;gap:8px;flex:none;border:0;border-radius:999px;padding:9px 16px 9px 12px;font:800 .9rem var(--f-body);cursor:pointer;
+  background:var(--c-yellow);color:#1f1d2b;box-shadow:0 4px 0 color-mix(in srgb,var(--c-yellow) 60%,#000),0 8px 18px rgba(0,0,0,.18);transition:transform .15s}
+.kp-curb svg{width:18px;height:18px}
+.kp-curb:hover{transform:translateY(-1px)}.kp-curb:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--c-yellow) 60%,#000)}
+.kp-curb:focus-visible,.kp-fab:focus-visible,.kp-hcard:focus-visible,.kp-hx:focus-visible{outline:3px solid var(--c-yellow);outline-offset:3px}
+.kp-fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;
+  padding:13px 20px 13px 16px;font:800 .95rem var(--f-body);cursor:pointer;background:var(--navy);color:var(--navy-ink);box-shadow:0 10px 26px rgba(0,0,0,.28),0 0 0 3px color-mix(in srgb,var(--navy-ink) 25%,transparent) inset;
+  opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+.kp-fab svg{width:20px;height:20px;color:var(--c-yellow)}
+.kp-fab.on{opacity:1;transform:none;pointer-events:auto}
+.kp-fab:hover{filter:brightness(1.08)}
+.kp-home{position:fixed;inset:0;z-index:80;overflow:auto;padding:clamp(14px,4vw,48px) 16px 40px;
+  background:color-mix(in srgb,color-mix(in srgb,var(--navy) 55%,#000) 72%,transparent);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1);animation:kpFade .22s ease}
+.kp-home[hidden]{display:none}
+.kp-hbox{max-width:1080px;margin:0 auto}
+.kp-hhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;color:#fff;margin-bottom:10px}
+.kp-heb{margin:0;font:800 .72rem var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--c-yellow)}
+.kp-hhead h2{margin:6px 0 6px;font:800 clamp(1.5rem,3.4vw,2.3rem) var(--f-display,var(--f-body));line-height:1.1;letter-spacing:-.01em}
+.kp-hsub{margin:0;opacity:.85;font-size:.92rem;max-width:60ch}
+.kp-hx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
+.kp-hx:hover{background:rgba(255,255,255,.22)}
+.kp-hgrp{margin-top:18px}
+.kp-hgrp h3{margin:0 0 8px;font:800 .7rem var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.kp-hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.kp-hcard{position:relative;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 44px 16px 16px;border-radius:18px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));background:var(--surface);color:var(--fg);
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 24px rgba(0,0,0,.18);transition:transform .18s cubic-bezier(.3,1.4,.5,1),box-shadow .18s,border-color .18s;
+  animation:kpRise .42s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i)*45ms)}
+.kp-hcard:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(0,0,0,.26);border-color:var(--acc)}
+.kp-hcard:active{transform:translateY(-1px)}
+.kp-hic{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 82%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 80%,#000));box-shadow:0 6px 14px color-mix(in srgb,var(--acc) 40%,transparent)}
+.kp-hic svg{width:27px;height:27px}
+.kp-htx{min-width:0}.kp-htx b{display:block;font:800 1.02rem var(--f-body);line-height:1.25}
+.kp-htx small{display:block;margin-top:3px;font-size:.8rem;line-height:1.4;color:var(--muted)}
+.kp-har{position:absolute;right:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--acc);opacity:.6;transition:transform .18s,opacity .18s}
+.kp-hcard:hover .kp-har{transform:translateX(3px);opacity:1}
+.kp-hlast{display:none;position:absolute;top:-9px;right:14px;font:800 .62rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--c-yellow);color:#1f1d2b}
+.kp-hcard.last .kp-hlast{display:block}
+.kp-hcard.last{border-color:var(--acc);border-width:2px}
+@keyframes kpFade{from{opacity:0}to{opacity:1}}
+@keyframes kpRise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.kp-home,.kp-hcard{animation:none}.kp-fab,.kp-hcard{transition:none}}
+@media (max-width:640px){.kp-curt b{font-size:1.05rem}.kp-curb{padding:8px 12px 8px 10px;font-size:.82rem}.kp-curb span{display:none}.kp-curb::after{content:"Menu"}
+  .kp-hgrid{grid-template-columns:minmax(0,1fr)}.kp-hcard{padding:13px 40px 13px 13px}.kp-hic{width:46px;height:46px;border-radius:13px}.kp-fab{padding:12px 16px 12px 13px}}
+body.kp-lock{overflow:hidden}
+@media print{.kp-home,.kp-fab,.kp-cur{display:none!important}}
 /* ===== desktop: lebar penuh ===== */
 @media (min-width:1000px){
   .wrap,.appbar-in{max-width:none;padding-left:clamp(24px,3vw,56px);padding-right:clamp(24px,3vw,56px)}
@@ -751,11 +804,13 @@ details.kop summary{color:var(--c-blue);font-weight:800}
   </div>
   <div class="kp-meta" id="kp-meta">
     <span class="kp-chip" id="kp-hai"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="kp-hai-t"></span></span>
-    <button class="kp-chip kp-chip-go" id="kp-kmk" type="button" title="Buka Simulasi STP"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span id="kp-kmk-t">Tarif bunga KMK</span></button>
+    <button class="kp-chip kp-chip-go" id="kp-kmk" type="button" title="Buka Kalkulator Sanksi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="7" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17" cy="17" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg><span id="kp-kmk-t">Tarif bunga KMK</span></button>
     <button class="kp-chip kp-chip-go" id="kp-install" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pasang aplikasi</span></button>
     <span class="kp-chip kp-chip-soft" id="kp-ver"></span>
   </div>
-  <nav class="kp-nav" aria-label="Menu utama"><div class="tabs" role="tablist" aria-label="Menu"><div class="tg" role="presentation"><span class="tg-l" aria-hidden="true">PPh Tahunan</span><div class="tg-b" role="presentation"><button class="tab" role="tab" id="tab-badan" aria-controls="panel-badan" aria-selected="true" type="button" title="PPh Badan">Badan<span class="sr-only"> (PPh Tahunan)</span></button><button class="tab" role="tab" id="tab-op" aria-controls="panel-op" aria-selected="false" type="button" title="PPh Orang Pribadi">Orang Pribadi<span class="sr-only"> (PPh Tahunan)</span></button><button class="tab" role="tab" id="tab-sy" aria-controls="panel-sy" aria-selected="false" type="button" title="Penyusutan harta berwujud dan amortisasi harta tak berwujud (PMK 72/2023)">Penyusutan<span class="sr-only"> (PPh Tahunan)</span></button></div></div><div class="tg" role="presentation"><span class="tg-l" aria-hidden="true">Potong Pungut</span><div class="tg-b" role="presentation"><button class="tab" role="tab" id="tab-p21" aria-controls="panel-p21" aria-selected="false" type="button" title="Penghitungan PPh Pasal 21 (PP 58/2023 dan PMK 168/2023)">PPh 21<span class="sr-only"> (Potong Pungut)</span></button></div></div><div class="tg" role="presentation"><span class="tg-l" aria-hidden="true">Angsuran PPh 25</span><div class="tg-b" role="presentation"><button class="tab" role="tab" id="tab-dn" aria-controls="panel-dn" aria-selected="false" type="button" title="Dinamisasi kenaikan angsuran PPh Pasal 25">Kenaikan<span class="sr-only"> (Angsuran PPh 25)</span></button><button class="tab" role="tab" id="tab-pg" aria-controls="panel-pg" aria-selected="false" type="button" title="Penelitian pengurangan angsuran PPh Pasal 25">Pengurangan<span class="sr-only"> (Angsuran PPh 25)</span></button></div></div><div class="tg" role="presentation"><span class="tg-l" aria-hidden="true">Sanksi</span><div class="tg-b" role="presentation"><button class="tab" role="tab" id="tab-stp" aria-controls="panel-stp" aria-selected="false" type="button" title="Simulasi Surat Tagihan Pajak">Simulasi STP<span class="sr-only"> (Sanksi)</span></button></div></div></div></nav>
+  <div class="kp-cur"><div class="kp-curt"><span id="kp-cur-g">PPh Tahunan</span><b id="kp-cur-n">Kalkulator PPh Badan</b></div>
+    <button type="button" class="kp-curb" id="kp-cur-b" aria-haspopup="dialog" aria-controls="kp-home"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></g></svg><span>Semua menu</span></button></div>
+  <nav class="kp-nav" aria-label="Menu utama"><div class="tabs" role="tablist" aria-label="Menu"><div class="tg" role="presentation"><span class="tg-l" aria-hidden="true">PPh Tahunan</span><div class="tg-b" role="presentation"><button class="tab" role="tab" id="tab-badan" aria-controls="panel-badan" aria-selected="true" type="button" title="Kalkulator PPh Badan">Kalkulator PPh Badan<span class="sr-only"> (PPh Tahunan)</span></button><button class="tab" role="tab" id="tab-op" aria-controls="panel-op" aria-selected="false" type="button" title="Kalkulator PPh OP">Kalkulator PPh OP<span class="sr-only"> (PPh Tahunan)</span></button><button class="tab" role="tab" id="tab-sy" aria-controls="panel-sy" aria-selected="false" type="button" title="Penyusutan harta berwujud dan amortisasi harta tak berwujud (PMK 72/2023)">Kalkulator Penyusutan<span class="sr-only"> (PPh Tahunan)</span></button></div></div><div class="tg" role="presentation"><span class="tg-l" aria-hidden="true">Potong Pungut</span><div class="tg-b" role="presentation"><button class="tab" role="tab" id="tab-p21" aria-controls="panel-p21" aria-selected="false" type="button" title="Penghitungan PPh Pasal 21 (PP 58/2023 dan PMK 168/2023)">Kalkulator PPh 21<span class="sr-only"> (Potong Pungut)</span></button></div></div><div class="tg" role="presentation"><span class="tg-l" aria-hidden="true">Angsuran PPh 25</span><div class="tg-b" role="presentation"><button class="tab" role="tab" id="tab-dn" aria-controls="panel-dn" aria-selected="false" type="button" title="Simulasi Dinamisasi PPh 25">Simulasi Dinamisasi PPh 25<span class="sr-only"> (Angsuran PPh 25)</span></button><button class="tab" role="tab" id="tab-pg" aria-controls="panel-pg" aria-selected="false" type="button" title="Simulasi Permohonan Pengurangan">Simulasi Permohonan Pengurangan<span class="sr-only"> (Angsuran PPh 25)</span></button></div></div><div class="tg" role="presentation"><span class="tg-l" aria-hidden="true">Sanksi</span><div class="tg-b" role="presentation"><button class="tab" role="tab" id="tab-stp" aria-controls="panel-stp" aria-selected="false" type="button" title="Kalkulator Sanksi">Kalkulator Sanksi<span class="sr-only"> (Sanksi)</span></button></div></div></div></nav>
 </div></div>
 
 <div id="panel-badan" role="tabpanel" aria-labelledby="tab-badan">
@@ -763,7 +818,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>PPh Badan</h1>
+      <h1>Kalkulator PPh Badan</h1>
       <p class="sub">Dari laba komersial ke PPh Pasal 29: koreksi fiskal, kompensasi kerugian, fasilitas Pasal 31E, dan kredit pajak. Angka awal adalah contoh.</p>
       <div class="legend" style="margin-top:8px"><i></i> Sel kuning = isian. Angka lain dihitung otomatis.</div>
     </div>
@@ -910,7 +965,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>PPh Orang Pribadi</h1>
+      <h1>Kalkulator PPh Orang Pribadi</h1>
       <p class="sub">Penghitungan PPh Tahunan Wajib Pajak orang pribadi: penghasilan neto, PTKP, tarif Pasal 17, kredit pajak, sampai PPh Pasal 29. Termasuk status PH/MT. Angka awal adalah contoh.</p>
       <div class="legend"><i></i> Sel kuning = isian. Angka lain dihitung otomatis.</div>
     </div>
@@ -1096,7 +1151,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Penyusutan &amp; Amortisasi Fiskal</h1>
+      <h1>Kalkulator Penyusutan</h1>
       <p class="sub">Isi barang yang dimiliki: jenis, bulan dan tahun beli, serta harga beli. KaPak menghitung penyusutan per tahun menurut PMK 72 Tahun 2023. Bila penyusutan di laporan keuangan diisi, selisihnya ditampilkan sebagai koreksi fiskal.</p>
       <div class="legend"><i></i> Sel kuning = isian. Angka lain dihitung otomatis.</div>
     </div>
@@ -1194,7 +1249,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>PPh Pasal 21</h1>
+      <h1>Kalkulator PPh 21</h1>
       <p class="sub">Hitung PPh Pasal 21 sesuai PP 58 Tahun 2023 dan PMK 168 Tahun 2023: tarif efektif (TER) untuk Januari–November, penghitungan setahun dengan tarif Pasal 17 pada masa pajak terakhir, serta pemotongan untuk bukan pegawai dan pegawai harian.</p>
       <div class="legend"><i></i> Sel kuning = isian. Angka lain dihitung otomatis.</div>
     </div>
@@ -1310,7 +1365,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Dinamisasi Kenaikan Angsuran PPh Pasal 25</h1>
+      <h1>Simulasi Dinamisasi PPh 25</h1>
       <p class="sub">Kertas kerja analisis dinamisasi PPh Pasal 25 masa tahun berjalan: peredaran usaha SPT Masa PPN dibandingkan dengan tahun lalu, proyeksi PPh terutang dengan CTTOR atau rasio penghasilan neto fiskal, uji ambang 125%, dan angsuran baru. Pengurangan angsuran atas permohonan Wajib Pajak diteliti di tab Pengurangan Angsuran. Angka awal adalah contoh.</p>
       <div class="legend"><i></i> Sel kuning = isian. Angka lain dihitung otomatis.</div>
     </div>
@@ -1486,7 +1541,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Penelitian Pengurangan Angsuran PPh Pasal 25</h1>
+      <h1>Simulasi Permohonan Pengurangan</h1>
       <p class="sub">Uraian penelitian atas permohonan pengurangan angsuran PPh Pasal 25 Wajib Pajak badan: penelitian formal, data SPT Tahunan 3 tahun terakhir, estimasi Wajib Pajak, rata-rata 3 tahun dan estimasi Peneliti, lalu uji ambang 75%. Angka awal adalah contoh fiktif.</p>
       <div class="legend"><i></i> Sel kuning = isian. Angka lain dihitung otomatis.</div>
     </div>
@@ -1648,7 +1703,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 <div class="wrap">
   <header class="top">
     <div>
-      <h1>Simulasi Penerbitan STP</h1>
+      <h1>Kalkulator Sanksi</h1>
       <p class="sub">Hitung tagihan Surat Tagihan Pajak: bunga keterlambatan pembayaran, bunga pembetulan, pokok dan bunga PPh tahun berjalan, denda SPT dan denda faktur. Jatuh tempo pembayaran dan pelaporan, tarif bunga KMK serta relaksasi sanksi dideteksi otomatis. Angka awal adalah contoh.</p>
       <div class="legend"><i></i> Sel kuning = isian. Angka lain dihitung otomatis.</div>
     </div>
@@ -3851,9 +3906,43 @@ window.__buildPdf_p21=buildPdf;window.__p21={hitung:()=>{semua();return LAST},pa
   window.__pphShowTab=k=>show(k,true);
 })();
 </script>
+<div class="kp-home" id="kp-home" role="dialog" aria-modal="true" aria-labelledby="kp-home-t" hidden>
+  <div class="kp-hbox">
+    <div class="kp-hhead"><div><p class="kp-heb">KaPak · Kalkulator Pajak</p><h2 id="kp-home-t">Mau menghitung apa hari ini?</h2><p class="kp-hsub">Pilih menu untuk mulai. Menu ini bisa dibuka lagi kapan saja lewat tombol <b>Menu</b>.</p></div>
+      <button type="button" class="kp-hx" id="kp-home-x" aria-label="Tutup menu">×</button></div>
+    <section class="kp-hgrp"><h3>PPh Tahunan</h3><div class="kp-hgrid"><button type="button" class="kp-hcard" data-go="badan" style="--acc:var(--navy);--i:0"><span class="kp-hic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5.5a1.5 1.5 0 0 1 1.5-1.5h7A1.5 1.5 0 0 1 14 5.5V21M14 9h4.5A1.5 1.5 0 0 1 20 10.5V21M3 21h18M7.5 8h3M7.5 12h3M7.5 16h3M17 13v.01M17 17v.01"/></svg></span><span class="kp-htx"><b>Kalkulator PPh Badan</b><small>Laba komersial sampai PPh Pasal 29: koreksi fiskal, kompensasi kerugian, Pasal 31E, dan kredit pajak.</small></span><span class="kp-hlast">Terakhir dibuka</span><svg class="kp-har" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="kp-hcard" data-go="op" style="--acc:var(--navy);--i:1"><span class="kp-hic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span class="kp-htx"><b>Kalkulator PPh OP</b><small>PPh tahunan orang pribadi, dari penghasilan neto sampai PPh Pasal 29.</small></span><span class="kp-hlast">Terakhir dibuka</span><svg class="kp-har" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="kp-hcard" data-go="sy" style="--acc:var(--navy);--i:2"><span class="kp-hic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7 8l4 4 3-2 5 6"/><path d="M19 12v4h-4"/></svg></span><span class="kp-htx"><b>Kalkulator Penyusutan</b><small>Penyusutan dan amortisasi fiskal sesuai PMK 72/2023, lengkap dengan koreksi fiskal.</small></span><span class="kp-hlast">Terakhir dibuka</span><svg class="kp-har" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section><section class="kp-hgrp"><h3>Potong Pungut</h3><div class="kp-hgrid"><button type="button" class="kp-hcard" data-go="p21" style="--acc:var(--c-green);--i:3"><span class="kp-hic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M7.5 14h4M7.5 16.5h2.5"/><circle cx="16" cy="15" r="1.6"/></svg></span><span class="kp-htx"><b>Kalkulator PPh 21</b><small>TER bulanan, masa pajak terakhir dengan tarif Pasal 17, bukan pegawai, dan pegawai harian.</small></span><span class="kp-hlast">Terakhir dibuka</span><svg class="kp-har" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section><section class="kp-hgrp"><h3>Angsuran PPh 25</h3><div class="kp-hgrid"><button type="button" class="kp-hcard" data-go="dn" style="--acc:var(--c-blue);--i:4"><span class="kp-hic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17l6-6 4 4 7-7"/><path d="M15 8h5.5v5.5"/></svg></span><span class="kp-htx"><b>Simulasi Dinamisasi PPh 25</b><small>Penelitian kenaikan angsuran PPh Pasal 25 berdasarkan penghasilan tahun berjalan.</small></span><span class="kp-hlast">Terakhir dibuka</span><svg class="kp-har" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="kp-hcard" data-go="pg" style="--acc:var(--c-blue);--i:5"><span class="kp-hic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7l6 6 4-4 7 7"/><path d="M15 16h5.5v-5.5"/></svg></span><span class="kp-htx"><b>Simulasi Permohonan Pengurangan</b><small>Penelitian permohonan pengurangan angsuran PPh Pasal 25 sesuai PER-11/PJ/2025.</small></span><span class="kp-hlast">Terakhir dibuka</span><svg class="kp-har" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section><section class="kp-hgrp"><h3>Sanksi</h3><div class="kp-hgrid"><button type="button" class="kp-hcard" data-go="stp" style="--acc:var(--c-red);--i:6"><span class="kp-hic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4.5l2.5 1.5M9.5 2.5h5"/></svg></span><span class="kp-htx"><b>Kalkulator Sanksi</b><small>Simulasi STP: bunga KMK, denda, jatuh tempo, dan relaksasi sanksi.</small></span><span class="kp-hlast">Terakhir dibuka</span><svg class="kp-har" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></section>
+  </div>
+</div>
+<button type="button" class="kp-fab" id="kp-fab" aria-haspopup="dialog" aria-controls="kp-home"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></g></svg><span>Menu</span></button>
 <script>
 (function(){
-const JENIS={bd:{label:"PPh Badan",tab:"badan"},op:{label:"PPh OP",tab:"op"},dn:{label:"Dinamisasi Kenaikan",tab:"dn"},pg:{label:"Pengurangan Angsuran",tab:"pg"},st:{label:"Simulasi STP",tab:"stp"}};
+  const M={"badan":["PPh Tahunan","Kalkulator PPh Badan"],"op":["PPh Tahunan","Kalkulator PPh OP"],"sy":["PPh Tahunan","Kalkulator Penyusutan"],"p21":["Potong Pungut","Kalkulator PPh 21"],"dn":["Angsuran PPh 25","Simulasi Dinamisasi PPh 25"],"pg":["Angsuran PPh 25","Simulasi Permohonan Pengurangan"],"stp":["Sanksi","Kalkulator Sanksi"]};
+  const home=document.getElementById("kp-home"),fab=document.getElementById("kp-fab");let back=null;
+  const aktif=()=>{const t=document.querySelector('.kp-nav .tab[aria-selected="true"]');return t?t.id.replace("tab-",""):"badan"};
+  function cur(){const k=aktif(),m=M[k]||M.badan;document.getElementById("kp-cur-g").textContent=m[0];document.getElementById("kp-cur-n").textContent=m[1];
+    home.querySelectorAll(".kp-hcard").forEach(c=>c.classList.toggle("last",c.dataset.go===k));document.title="KaPak · "+m[1]}
+  function buka(){back=document.activeElement;cur();home.hidden=false;document.body.classList.add("kp-lock");fab.classList.remove("on");
+    const c=home.querySelector(".kp-hcard.last")||home.querySelector(".kp-hcard");setTimeout(()=>c&&c.focus({preventScroll:true}),30)}
+  function tutup(){home.hidden=true;document.body.classList.remove("kp-lock");onScroll();if(back&&back.focus&&back!==document.body)try{back.focus({preventScroll:true})}catch(e){}}
+  home.addEventListener("click",e=>{const c=e.target.closest("[data-go]");if(c){(window.__pphShowTab||function(k){document.getElementById("tab-"+k).click()})(c.dataset.go);cur();back=null;tutup();window.scrollTo({top:0});return}
+    if(e.target===home)tutup()});
+  document.getElementById("kp-home-x").addEventListener("click",tutup);
+  document.getElementById("kp-cur-b").addEventListener("click",buka);fab.addEventListener("click",buka);
+  document.addEventListener("keydown",e=>{if(home.hidden)return;if(e.key==="Escape"){e.preventDefault();tutup();return}
+    if(e.key==="Tab"){const f=[...home.querySelectorAll("button")];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+    if(["ArrowDown","ArrowRight","ArrowUp","ArrowLeft"].includes(e.key)){const c=[...home.querySelectorAll(".kp-hcard")];const i=c.indexOf(document.activeElement);if(i<0)return;e.preventDefault();
+      const d=e.key==="ArrowDown"||e.key==="ArrowRight"?1:-1;c[(i+d+c.length)%c.length].focus()}});
+  document.querySelectorAll(".kp-nav .tab").forEach(t=>t.addEventListener("click",()=>setTimeout(cur,0)));
+  function onScroll(){fab.classList.toggle("on",home.hidden&&window.scrollY>260)}
+  window.addEventListener("scroll",onScroll,{passive:true});
+  window.__kpMenu={buka,tutup};
+  cur();
+  const h=(location.hash||"").slice(1);if(!M[h])buka();
+})();
+</script>
+<script>
+(function(){
+const JENIS={bd:{label:"Kalkulator PPh Badan",tab:"badan"},op:{label:"Kalkulator PPh OP",tab:"op"},dn:{label:"Simulasi Dinamisasi PPh 25",tab:"dn"},pg:{label:"Simulasi Permohonan Pengurangan",tab:"pg"},st:{label:"Kalkulator Sanksi",tab:"stp"}};
 const CUR_KEY="pph-arsip-cur";
 let cur={}; try{cur=JSON.parse(localStorage.getItem(CUR_KEY)||"{}")||{}}catch(e){}
 const saveCur=()=>{try{localStorage.setItem(CUR_KEY,JSON.stringify(cur))}catch(e){}};
