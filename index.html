@@ -4082,6 +4082,7 @@ window.__buildPdf_p21=buildPdf;window.__p21={hitung:()=>{semua();return LAST},pa
   <div class="kp-hbox">
     <div class="kp-hhead"><div><p class="kp-heb">KaPak · Kalkulator Pajak</p><h2 id="kp-home-t">Mau menghitung <span class="kp-grad">apa hari ini?</span></h2><p class="kp-hsub">Pilih menu untuk mulai. Menu ini bisa dibuka lagi kapan saja lewat tombol <b>Menu</b>.</p></div>
       <button type="button" class="kp-hx" id="kp-home-x" aria-label="Tutup menu">×</button></div>
+        <div class="kp-bot" id="kp-bot" aria-live="polite"><span class="kp-bot-av" id="kp-bot-av" aria-hidden="true"></span><div class="kp-bot-b"><span class="kp-bot-t" id="kp-bot-t"></span><span class="kp-bot-dots" id="kp-bot-dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
     <form class="kp-ask" id="kp-ask" role="search" autocomplete="off"><svg class="kp-ask-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg>
       <input type="search" id="kp-ask-q" placeholder="Cari kalkulator… misalnya PPh 21, sanksi, penyusutan" aria-label="Cari menu kalkulator">
       <button type="submit" class="kp-ask-go" aria-label="Buka hasil teratas"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
@@ -4703,5 +4704,124 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
 @media print{:root[data-skin="aurora"] body::before{display:none}}
 :root[data-skin="aurora"] .kp-grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 </style>
+<style id="anim-css">
+/* ===== animasi (gaya wassimnasr.com) ===== */
+.au-blobs{display:none}
+:root[data-skin="aurora"] .au-blobs{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.au-blobs i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:.3;will-change:transform,opacity}
+.au-blobs i:nth-child(1){left:-22vmax;top:-30vmax;background:rgba(59,130,246,.55);animation:auA 10s ease-in-out infinite}
+.au-blobs i:nth-child(2){right:-24vmax;top:-18vmax;background:rgba(139,92,246,.5);animation:auB 15s ease-in-out infinite}
+.au-blobs i:nth-child(3){left:30vw;bottom:-44vmax;background:rgba(236,72,153,.32);animation:auC 18s ease-in-out infinite}
+@keyframes auA{0%,100%{opacity:.3;transform:translate(0,0) scale(1)}50%{opacity:.5;transform:translate(6vw,4vh) scale(1.08)}}
+@keyframes auB{0%,100%{opacity:.2;transform:translate(0,0) scale(1)}50%{opacity:.4;transform:translate(-5vw,6vh) scale(1.12)}}
+@keyframes auC{0%,100%{opacity:.18;transform:translate(0,0)}50%{opacity:.32;transform:translate(-8vw,-3vh)}}
+
+/* titik status berdenyut (ping) */
+:root[data-skin="aurora"] #kp-hai,:root[data-skin="aurora"] .kp-heb{position:relative}
+:root[data-skin="aurora"] #kp-hai::before,:root[data-skin="aurora"] .kp-heb::before{animation:auPing 1.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes auPing{0%{box-shadow:0 0 0 0 rgba(96,165,250,.75),0 0 10px #60a5fa}80%,100%{box-shadow:0 0 0 9px rgba(96,165,250,0),0 0 10px #60a5fa}}
+
+/* teks berganti di label atas menu utama */
+.kp-heb .kp-rot{display:inline-block;transition:opacity .45s ease,transform .45s ease}
+.kp-heb .kp-rot.out{opacity:0;transform:translateY(-6px)}
+
+/* gradasi berkilau */
+:root[data-skin="aurora"] .kp-grad{background-size:220% 100%;animation:auShine 6s ease-in-out infinite alternate}
+@keyframes auShine{from{background-position:0% 50%}to{background-position:100% 50%}}
+
+/* balon obrolan dengan efek mengetik */
+.kp-bot{display:flex;align-items:flex-end;gap:12px;margin:22px 0 0;min-height:58px}
+.kp-bot-av{flex:none;width:46px;height:46px;display:grid;place-items:center}
+.kp-bot-av svg{width:46px;height:46px;transform:rotate(-6deg)}
+.kp-bot-b{position:relative;max-width:min(560px,100%);padding:12px 16px;border-radius:20px 20px 20px 6px;font-size:.95rem;line-height:1.5;color:#fff;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transform-origin:bottom left;animation:auBubble .5s cubic-bezier(.2,.9,.3,1.2) both}
+.kp-bot-t:empty{display:none}
+.kp-bot-t.typing::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.15em;background:currentColor;animation:auCaret .8s steps(1) infinite}
+.kp-bot-dots{display:inline-flex;gap:4px;align-items:center;height:1.2em}
+.kp-bot-dots[hidden]{display:none}
+.kp-bot-dots i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.5;animation:auDot 1.1s ease-in-out infinite}
+.kp-bot-dots i:nth-child(2){animation-delay:.15s}.kp-bot-dots i:nth-child(3){animation-delay:.3s}
+@keyframes auDot{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-4px);opacity:1}}
+@keyframes auCaret{50%{opacity:0}}
+@keyframes auBubble{from{opacity:0;transform:scale(.85) translateY(8px)}to{opacity:1;transform:none}}
+:root[data-skin="aurora"] .kp-bot-b{background:rgba(7,14,30,.82);border:1px solid rgba(255,255,255,.12);color:#f1f5f9;
+  box-shadow:0 20px 45px -12px rgba(0,0,0,.75),0 0 25px rgba(56,189,248,.05),inset 0 1px 1px rgba(255,255,255,.18)}
+:root[data-skin="aurora"] .kp-bot-av svg{filter:drop-shadow(0 10px 20px rgba(99,102,241,.5));animation:auFloat 4.5s ease-in-out infinite}
+@keyframes auFloat{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-5px)}}
+
+/* tombol utama berdenyut lembut */
+:root[data-skin="aurora"] .kp-ask-go,:root[data-skin="aurora"] .kp-fab.on{animation:auGlow 2.4s ease-in-out infinite}
+@keyframes auGlow{0%,100%{box-shadow:0 10px 26px -8px rgba(99,102,241,.8),0 0 0 0 rgba(129,140,248,.0),inset 0 1px 1px rgba(255,255,255,.35)}
+  50%{box-shadow:0 10px 30px -6px rgba(139,92,246,.95),0 0 0 6px rgba(129,140,248,.14),inset 0 1px 1px rgba(255,255,255,.35)}}
+
+/* kartu dan panel muncul dengan blur */
+:root[data-skin="aurora"] .kp-hcard{animation:auIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*55ms + 120ms)}
+@keyframes auIn{from{opacity:0;transform:translateY(16px) scale(.98);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+:root[data-skin="aurora"] .kp-hhead,:root[data-skin="aurora"] .kp-ask,:root[data-skin="aurora"] .kp-sug{animation:auIn .6s cubic-bezier(.2,.8,.2,1) both}
+:root[data-skin="aurora"] .kp-ask{animation-delay:.08s}:root[data-skin="aurora"] .kp-sug{animation-delay:.14s}
+:root[data-skin="aurora"] .au-reveal{opacity:0;transform:translateY(18px);filter:blur(4px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+:root[data-skin="aurora"] .au-reveal.on{opacity:1;transform:none;filter:none}
+:root[data-skin="aurora"] .result .big{transition:color .3s}
+:root[data-skin="aurora"] .result.bump .big{animation:auBump .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes auBump{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+@media (prefers-reduced-motion:reduce){
+  .au-blobs i,.kp-bot-b,.kp-bot-dots i,.kp-bot-t.typing::after,:root[data-skin="aurora"] .kp-grad,:root[data-skin="aurora"] #kp-hai::before,:root[data-skin="aurora"] .kp-heb::before,
+  :root[data-skin="aurora"] .kp-ask-go,:root[data-skin="aurora"] .kp-fab.on,:root[data-skin="aurora"] .kp-hcard,:root[data-skin="aurora"] .kp-hhead,:root[data-skin="aurora"] .kp-ask,:root[data-skin="aurora"] .kp-sug,
+  :root[data-skin="aurora"] .kp-bot-av svg,:root[data-skin="aurora"] .result.bump .big{animation:none!important}
+  :root[data-skin="aurora"] .au-reveal{opacity:1;transform:none;filter:none;transition:none}}
+@media print{.au-blobs,.kp-bot{display:none!important}}
+</style>
+<div class="au-blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<script>
+(function(){
+  const home=document.getElementById("kp-home");if(!home)return;
+  const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  /* avatar = logo KaPak */
+  const av=document.getElementById("kp-bot-av"),logo=document.querySelector(".kp-logo");
+  if(av&&logo){const c=logo.cloneNode(true);c.removeAttribute("id");c.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));av.appendChild(c)}
+  /* balon obrolan */
+  const T=document.getElementById("kp-bot-t"),D=document.getElementById("kp-bot-dots");let run=0;
+  function sapa(){const h=new Date().getHours();return h<11?"Selamat pagi":h<15?"Selamat siang":h<19?"Selamat sore":"Selamat malam"}
+  async function ketik(txt,id){T.classList.add("typing");T.textContent="";
+    for(let i=1;i<=txt.length;i++){if(id!==run)return false;T.textContent=txt.slice(0,i);await wait(/[.,!?…]/.test(txt[i-1])?160:22)}
+    T.classList.remove("typing");return true}
+  async function mulai(){const id=++run;if(!T)return;
+    const terakhir=(document.getElementById("kp-cur-n")||{}).textContent||"";
+    const m1=sapa()+"! Sebentar, saya siapkan kalkulatornya dulu… ☕";
+    const m2="Siap! Mau menghitung apa? Ketik di kolom cari, atau pilih menu di bawah."+(terakhir?" Terakhir Anda membuka "+terakhir+".":"");
+    if(RM){D.hidden=true;T.classList.remove("typing");T.textContent=m2;return}
+    T.textContent="";D.hidden=false;await wait(900);if(id!==run)return;D.hidden=true;
+    if(!await ketik(m1,id))return;await wait(1100);if(id!==run)return;
+    T.textContent="";D.hidden=false;await wait(700);if(id!==run)return;D.hidden=true;await ketik(m2,id)}
+  /* label atas yang berganti */
+  const heb=home.querySelector(".kp-heb");let rot=null,ri=0,timer=null;
+  if(heb){const s=document.createElement("span");s.className="kp-rot";s.textContent=heb.textContent;heb.textContent="";heb.appendChild(s);rot=s}
+  function daftar(){const L=["KaPak · Kalkulator Pajak"];const k=document.getElementById("kp-kmk"),v=document.getElementById("kp-ver");
+    if(k&&k.textContent.trim())L.push(k.textContent.trim());if(v&&v.textContent.trim())L.push(v.textContent.trim());L.push("Baru: PPh 21 pesangon & JHT");return L}
+  function putar(){if(!rot||RM)return;clearInterval(timer);ri=0;rot.textContent=daftar()[0];
+    timer=setInterval(()=>{if(home.hidden){clearInterval(timer);return}const L=daftar();ri=(ri+1)%L.length;rot.classList.add("out");
+      setTimeout(()=>{rot.textContent=L[ri];rot.classList.remove("out")},450)},3200)}
+  /* placeholder kolom cari yang mengetik sendiri */
+  const q=document.getElementById("kp-ask-q");let ph=0;
+  async function placeholder(){const id=++ph;if(!q||RM)return;const base="Cari kalkulator… misalnya ";const C=["PPh 21 karyawan","sanksi bunga STP","penyusutan bangunan","pesangon","PPh Badan"];let i=0;
+    while(id===ph&&!home.hidden){const w=C[i++%C.length];
+      for(let j=0;j<=w.length;j++){if(id!==ph||document.activeElement===q)break;q.placeholder=base+w.slice(0,j);await wait(55)}
+      await wait(1600);for(let j=w.length;j>=0;j--){if(id!==ph||document.activeElement===q)break;q.placeholder=base+w.slice(0,j);await wait(25)}
+      if(document.activeElement===q){q.placeholder=base+"PPh 21, sanksi, penyusutan";await new Promise(r=>q.addEventListener("blur",r,{once:true}))}
+      await wait(250)}}
+  function saatBuka(){mulai();putar();placeholder()}
+  function saatTutup(){run++;ph++;clearInterval(timer);if(q)q.placeholder="Cari kalkulator… misalnya PPh 21, sanksi, penyusutan"}
+  new MutationObserver(()=>{home.hidden?saatTutup():saatBuka()}).observe(home,{attributes:true,attributeFilter:["hidden"]});
+  if(!home.hidden)saatBuka();
+  /* kartu halaman muncul saat digulir */
+  if(!RM&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
+    const pasang=()=>document.querySelectorAll("section.card:not(.au-reveal),.sumcard:not(.au-reveal)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;el.classList.add("au-reveal");io.observe(el)});
+    pasang();document.addEventListener("click",e=>{if(e.target.closest("[data-go],.tab"))setTimeout(pasang,60)});}
+  /* angka hasil "melompat" saat berubah */
+  if(!RM)document.querySelectorAll(".result .big").forEach(b=>{let last=b.textContent;new MutationObserver(()=>{if(b.textContent===last)return;last=b.textContent;const r=b.closest(".result");r.classList.remove("bump");void r.offsetWidth;r.classList.add("bump")}).observe(b,{childList:true,characterData:true,subtree:true})});
+})();
+</script>
 </body>
 </html>
