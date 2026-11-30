@@ -1,9 +1,9 @@
 /* KaPak service worker: aplikasi tetap jalan tanpa internet dan selalu memakai versi terbaru saat online. */
-const APP = "kapak-app-v2";
+const APP = "kapak-app-v3";
 const EXT = "kapak-ext-v1";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./aturan.json",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon-32.png",
-  "./lib/jspdf.umd.min.js", "./lib/jspdf.plugin.autotable.min.js"];
+  "./lib/jspdf.umd.min.js", "./lib/jspdf.plugin.autotable.min.js", "./lib/three.min.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(APP).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));

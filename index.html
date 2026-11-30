@@ -4823,5 +4823,143 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
   if(!RM)document.querySelectorAll(".result .big").forEach(b=>{let last=b.textContent;new MutationObserver(()=>{if(b.textContent===last)return;last=b.textContent;const r=b.closest(".result");r.classList.remove("bump");void r.offsetWidth;r.classList.add("bump")}).observe(b,{childList:true,characterData:true,subtree:true})});
 })();
 </script>
+<style id="robo-css">
+/* ===== robot kalkulator 3D (three.js) ===== */
+.kp-bot-av{position:relative}
+.kp-robo{position:absolute;inset:0;display:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kp-robo canvas{display:block;width:100%!important;height:100%!important}
+.kp-bot.has3d .kp-bot-av{width:190px;height:190px;margin:-34px -18px -14px -26px}
+.kp-bot.has3d .kp-bot-av>svg{display:none}
+.kp-bot.has3d .kp-robo{display:block}
+.kp-bot.has3d{min-height:150px}
+.kp-bot.has3d .kp-bot-b{margin-bottom:34px}
+@media (max-width:640px){.kp-bot.has3d .kp-bot-av{width:128px;height:128px;margin:-24px -14px -10px -22px}.kp-bot.has3d{min-height:104px}.kp-bot.has3d .kp-bot-b{margin-bottom:18px;font-size:.9rem}}
+@media print{.kp-robo{display:none!important}}
+</style>
+<script>
+/* Robot kalkulator 3D yang menyambut pengguna setiap kali menu utama terbuka. Dibangun dari bentuk dasar three.js, tanpa model eksternal. */
+(function(){
+  const home=document.getElementById("kp-home"),av=document.getElementById("kp-bot-av"),bot=document.getElementById("kp-bot");
+  if(!home||!av||!bot)return;
+  const SRC="lib/three.min.js";
+  const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function muat(){return new Promise((ok,no)=>{if(window.THREE)return ok(window.THREE);if(!SRC)return no();const s=document.createElement("script");s.src=SRC;s.async=true;s.onload=()=>window.THREE?ok(window.THREE):no();s.onerror=no;document.head.appendChild(s)})}
+  function webgl(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")))}catch(e){return false}}
+  if(!webgl())return;
+  const box=document.createElement("div");box.className="kp-robo";box.id="kp-robo";box.setAttribute("role","img");box.setAttribute("aria-label","Robot kalkulator KaPak melambaikan tangan");box.title="Ketuk robotnya";av.appendChild(box);
+  muat().then(T=>bangun(T)).catch(()=>{box.remove()});
+
+  function bangun(T){
+    let W=box.clientWidth||190,H=box.clientHeight||190;
+    const ren=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"});
+    ren.setPixelRatio(Math.min(window.devicePixelRatio||1,2));ren.setSize(W,H,false);
+    if(ren.outputEncoding!==undefined)ren.outputEncoding=T.sRGBEncoding;
+    box.appendChild(ren.domElement);
+    const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,W/H,.1,50);cam.position.set(0,.1,6.9);cam.lookAt(0,-.05,0);
+    scene.add(new T.HemisphereLight(0xdbe7ff,0x1e1b4b,.95));
+    const key=new T.DirectionalLight(0xffffff,1.05);key.position.set(2.5,3.5,5);scene.add(key);
+    const rim1=new T.PointLight(0x8b5cf6,1.6,14);rim1.position.set(-3.2,1.2,-1.5);scene.add(rim1);
+    const rim2=new T.PointLight(0x3b82f6,1.4,14);rim2.position.set(3.2,-.6,-1.2);scene.add(rim2);
+
+    function rbox(w,h,d,r,mat){const s=new T.Shape(),x=-w/2+r,y=-h/2+r,ww=w-2*r,hh=h-2*r;
+      s.moveTo(x,y-r);s.lineTo(x+ww,y-r);s.quadraticCurveTo(x+ww+r,y-r,x+ww+r,y);s.lineTo(x+ww+r,y+hh);s.quadraticCurveTo(x+ww+r,y+hh+r,x+ww,y+hh+r);
+      s.lineTo(x,y+hh+r);s.quadraticCurveTo(x-r,y+hh+r,x-r,y+hh);s.lineTo(x-r,y);s.quadraticCurveTo(x-r,y-r,x,y-r);
+      const g=new T.ExtrudeGeometry(s,{depth:Math.max(d-2*r,.001),bevelEnabled:true,bevelSize:r*.9,bevelThickness:r,bevelSegments:4,curveSegments:10});g.center();return new T.Mesh(g,mat)}
+    const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.38,metalness:.12},o||{}));
+    const root=new T.Group(),bodyG=new T.Group();scene.add(root);root.add(bodyG);
+    const gold=M(0xf2a91c,{roughness:.3,metalness:.22}),dark=M(0x1e293b,{roughness:.45,metalness:.35}),bez=M(0x0b1222,{roughness:.6});
+    const body=rbox(1.5,2.0,.72,.2,gold);bodyG.add(body);
+    const bezel=rbox(1.18,.74,.08,.035,bez);bezel.position.set(0,.5,.38);bodyG.add(bezel);
+    /* layar wajah: tekstur kanvas yang digambar ulang */
+    const fc=document.createElement("canvas");fc.width=512;fc.height=300;const fx=fc.getContext("2d");
+    const tex=new T.CanvasTexture(fc);if(tex.encoding!==undefined)tex.encoding=T.sRGBEncoding;
+    const face=new T.Mesh(new T.PlaneGeometry(1.06,.62),new T.MeshBasicMaterial({map:tex,toneMapped:false}));face.position.set(0,.5,.43);bodyG.add(face);
+    /* tombol kalkulator */
+    const BC=[0x3b82f6,0xec4899,0x22c55e,0x8b5cf6,0xf97316,0x06b6d4,0xeab308,0x3b82f6,0xef4444];const btn=[];
+    const bg=new T.CylinderGeometry(.13,.13,.1,24);
+    for(let r=0;r<3;r++)for(let c=0;c<3;c++){const col=BC[r*3+c];const m=new T.Mesh(bg,M(col,{roughness:.3,emissive:col,emissiveIntensity:.08}));
+      m.rotation.x=Math.PI/2;m.position.set(-.42+c*.42,-.16-r*.32,.38);m.userData.z=.38;bodyG.add(m);btn.push(m)}
+    /* antena */
+    const ant=new T.Mesh(new T.CylinderGeometry(.03,.03,.38,12),dark);ant.position.set(0,1.18,0);bodyG.add(ant);
+    const bulbM=new T.MeshStandardMaterial({color:0x93c5fd,emissive:0x60a5fa,emissiveIntensity:1.2,roughness:.2});
+    const bulb=new T.Mesh(new T.SphereGeometry(.1,20,16),bulbM);bulb.position.set(0,1.42,0);bodyG.add(bulb);
+    /* lengan */
+    function lengan(s){const p=new T.Group();p.position.set(s*.8,.28,0);const a=new T.Mesh(new T.CylinderGeometry(.065,.065,.5,14),dark);a.position.y=-.25;p.add(a);
+      const h=new T.Mesh(new T.SphereGeometry(.13,20,16),gold);h.position.y=-.55;p.add(h);p.rotation.z=s*.25;bodyG.add(p);return p}
+    const armL=lengan(-1),armR=lengan(1);
+    /* kaki */
+    for(const s of [-1,1]){const l=new T.Mesh(new T.CylinderGeometry(.07,.07,.26,12),dark);l.position.set(s*.38,-1.13,0);bodyG.add(l);
+      const f=rbox(.36,.14,.4,.06,dark);f.position.set(s*.38,-1.3,.05);bodyG.add(f)}
+    /* bayangan */
+    const sc=document.createElement("canvas");sc.width=sc.height=128;const sx=sc.getContext("2d");const gr=sx.createRadialGradient(64,64,4,64,64,62);
+    gr.addColorStop(0,"rgba(99,102,241,.55)");gr.addColorStop(1,"rgba(99,102,241,0)");sx.fillStyle=gr;sx.fillRect(0,0,128,128);
+    const shadow=new T.Mesh(new T.PlaneGeometry(2.2,.7),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false}));shadow.position.set(0,-1.62,0);shadow.rotation.x=-Math.PI/2.4;scene.add(shadow);
+
+    /* gambar wajah */
+    let mode="face",teks="",happy=0,blink=0,look={x:0,y:0};
+    function rr(x,y,w,h,r){fx.beginPath();fx.moveTo(x+r,y);fx.arcTo(x+w,y,x+w,y+h,r);fx.arcTo(x+w,y+h,x,y+h,r);fx.arcTo(x,y+h,x,y,r);fx.arcTo(x,y,x+w,y,r);fx.closePath()}
+    function gambar(t){const w=fc.width,h=fc.height;fx.fillStyle="#0a1226";fx.fillRect(0,0,w,h);
+      const g=fx.createRadialGradient(w/2,h/2,10,w/2,h/2,w*.6);g.addColorStop(0,"rgba(56,189,248,.16)");g.addColorStop(1,"rgba(56,189,248,0)");fx.fillStyle=g;fx.fillRect(0,0,w,h);
+      fx.fillStyle="rgba(148,163,184,.07)";for(let y=0;y<h;y+=6)fx.fillRect(0,y,w,2);
+      fx.shadowColor="#67e8f9";fx.shadowBlur=24;fx.fillStyle="#a5f3fc";fx.strokeStyle="#a5f3fc";
+      if(mode==="text"){fx.font="700 116px 'IBM Plex Mono',ui-monospace,monospace";fx.textAlign="center";fx.textBaseline="middle";
+        const cur=(Math.floor(t*2.2)%2)?"":"_";fx.fillText(teks+cur,w/2,h/2+6)}
+      else{const ox=look.x*28,oy=look.y*16;
+        if(happy>0.5){fx.lineWidth=18;fx.lineCap="round";for(const s of [-1,1]){fx.beginPath();fx.arc(w/2+s*96+ox,h/2+4+oy,38,Math.PI*1.12,Math.PI*1.88);fx.stroke()}}
+        else{const eh=Math.max(8,92*(1-blink));for(const s of [-1,1])rr(w/2+s*96-30+ox,h/2-36+oy+(92-eh)/2-10,60,eh,26),fx.fill()}
+        fx.lineWidth=14;fx.lineCap="round";fx.beginPath();fx.arc(w/2+ox,h/2+40+oy,happy>0.5?44:30,Math.PI*.18,Math.PI*.82);fx.stroke();
+        fx.shadowBlur=0;fx.fillStyle="rgba(244,114,182,.45)";for(const s of [-1,1]){fx.beginPath();fx.ellipse(w/2+s*168+ox,h/2+40+oy,26,14,0,0,Math.PI*2);fx.fill()}}
+      fx.shadowBlur=0;tex.needsUpdate=true}
+
+    /* kendali animasi */
+    let t0=performance.now(),greetAt=-99,jumpAt=-99,waveUntil=-1,nextBlink=1.8,nextPress=.8,pressed=null,pressAt=0,run=false,raf=0,tgt={x:0,y:0},textTimer=null;
+    const now=()=>(performance.now()-t0)/1000;
+    const elastic=x=>x<=0?0:x>=1?1:Math.pow(2,-9*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
+    function tampil(str,lama){clearInterval(textTimer);mode="text";teks="";let i=0;
+      textTimer=setInterval(()=>{teks=str.slice(0,++i);if(i>=str.length){clearInterval(textTimer);setTimeout(()=>{if(teks===str){mode="face";happy=1;setTimeout(()=>happy=0,1400)}},lama||900)}},110)}
+    function sambut(){greetAt=now();waveUntil=greetAt+3.4;happy=0;mode="face";setTimeout(()=>tampil("HALO!",1000),550);if(RM)frame()}
+    const SAPA=["Tip: ketik di kolom cari untuk menemukan kalkulator lebih cepat.","Isian berwarna kuning bisa diubah; angka lainnya dihitung otomatis.","Semua isian tersimpan otomatis di perangkat ini.","Hasil bisa dicetak ke PDF, Word, atau Excel.","Simpan pekerjaan lewat Pengaturan → Arsip agar bisa dibuka lagi."];
+    const LAYAR=["Rp!","1+1=2","PPh?","%","OK!"];let si=0;
+    function ketuk(){jumpAt=now();waveUntil=jumpAt+1.8;tampil(LAYAR[Math.floor(Math.random()*LAYAR.length)],600);
+      const T2=document.getElementById("kp-bot-t");if(T2&&!T2.classList.contains("typing")){T2.textContent=SAPA[si++%SAPA.length]}
+      if(RM)frame()}
+    box.addEventListener("click",ketuk);
+    box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ketuk()}});
+    window.addEventListener("pointermove",e=>{tgt.x=(e.clientX/innerWidth-.5)*2;tgt.y=(e.clientY/innerHeight-.5)*2},{passive:true});
+
+    function frame(){const t=now();
+      /* masuk: membesar memantul sambil berputar */
+      const g=Math.min(1,(t-greetAt)/1.1),e=RM?1:elastic(g);
+      root.scale.setScalar(.001+.999*e);root.rotation.y=(1-Math.min(1,g*1.4))*-Math.PI*1.2;
+      const bob=RM?0:Math.sin(t*1.7)*.07;
+      const jt=t-jumpAt,jump=jt>=0&&jt<.6?Math.sin(jt/.6*Math.PI)*.45:0;
+      root.position.y=bob+jump+(1-Math.min(1,g*1.6))*.8;
+      shadow.material.opacity=.85-(bob+jump)*1.1;shadow.scale.setScalar(1-(bob+jump)*.35);
+      /* menoleh ke arah kursor */
+      look.x+=(tgt.x-look.x)*.08;look.y+=(tgt.y-look.y)*.08;
+      bodyG.rotation.y+=(look.x*.45-bodyG.rotation.y)*.08;bodyG.rotation.x+=(look.y*.16-bodyG.rotation.x)*.08;bodyG.rotation.z=RM?0:Math.sin(t*1.1)*.03;
+      /* melambai */
+      if(t<waveUntil&&!RM){armR.rotation.z=2.5+Math.sin(t*11)*.45;armR.rotation.x=-.2}else{armR.rotation.z+=(.25+Math.sin(t*1.7)*.06-armR.rotation.z)*.12;armR.rotation.x*=.9}
+      armL.rotation.z=-.25-(RM?0:Math.sin(t*1.7+1)*.06);
+      /* berkedip */
+      if(!RM&&t>nextBlink){const b=t-nextBlink;blink=b<.08?b/.08:b<.16?1-(b-.08)/.08:0;if(b>.16){blink=0;nextBlink=t+2.2+Math.random()*3}}
+      /* tombol ditekan acak */
+      if(!RM&&t>nextPress){pressed=btn[Math.floor(Math.random()*btn.length)];pressAt=t;nextPress=t+.7+Math.random()*1.2}
+      btn.forEach(b=>{const on=b===pressed&&t-pressAt<.22;b.position.z+=((on?b.userData.z-.045:b.userData.z)-b.position.z)*.35;b.material.emissiveIntensity+=((on?.9:.08)-b.material.emissiveIntensity)*.3});
+      bulbM.emissiveIntensity=RM?1.2:1+Math.sin(t*4)*.6;
+      gambar(t);ren.render(scene,cam)}
+    function loop(){if(!run)return;frame();raf=requestAnimationFrame(loop)}
+    function mulai(){if(run)return;resize();if(RM){frame();return}run=true;raf=requestAnimationFrame(loop)}
+    function henti(){run=false;cancelAnimationFrame(raf)}
+    function resize(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
+    window.addEventListener("resize",()=>{resize();if(RM)frame()});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)henti();else if(!home.hidden)mulai()});
+    new MutationObserver(()=>{if(home.hidden)henti();else{mulai();sambut()}}).observe(home,{attributes:true,attributeFilter:["hidden"]});
+    bot.classList.add("has3d");box.tabIndex=0;
+    if(!home.hidden){mulai();sambut()}
+    window.__kpRobo={sambut,ketuk,frame};
+  }
+})();
+</script>
 </body>
 </html>
