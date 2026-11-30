@@ -134,7 +134,7 @@ aside.sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
 .legal h3{font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;color:var(--fg);margin:18px 0 6px}
 .legal ul{margin:0;padding-left:18px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:.88rem;z-index:5}
-@media (prefers-reduced-motion:no-preference){.result{transition:background .2s}}
+@media all{.result{transition:background .2s}}
 @media print{
   .tools,.legend,.t-actions,.t .del,.toast{display:none!important}
   body{background:#fff;color:#000;font-size:11px}
@@ -189,7 +189,7 @@ aside.sum{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
 .legend{display:flex;gap:8px;align-items:center;font-size:.8rem;color:var(--muted)}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--input);border:1px solid var(--input-line)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:.88rem}
-@media (prefers-reduced-motion:no-preference){.result{transition:background .2s}}
+@media all{.result{transition:background .2s}}
 
 
 
@@ -544,7 +544,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var
 .chip.bd{color:var(--c-red);border-color:var(--c-red)} .chip.op{color:var(--c-blue);border-color:var(--c-blue)} .chip.dn{color:var(--over);border-color:var(--over)} .chip.st{color:#ff7a00;border-color:#ff7a00} .chip.pg{color:#00a650;border-color:#00a650}
 details.kop summary{color:var(--c-blue);font-weight:800}
 .t-actions small,.legal{color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.btn{transition:none}.btn:active{transform:none}}
+@media not all{.btn{transition:none}.btn:active{transform:none}}
 
 /* ===== dasar token tambahan untuk semua tema ===== */
 :root{--save-ink:#fff;--badge-ink:#fff;--pattern:radial-gradient(color-mix(in srgb,#fff 16%,transparent) 1.2px,transparent 1.3px)}
@@ -597,7 +597,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 <script>
 (function(){var r=document.documentElement;window.__hostTheme=r.getAttribute("data-theme");
   try{if(!localStorage.getItem("pph-ui2")){localStorage.setItem("pph-ui2","1");var o=localStorage.getItem("pph-skin");if(!o||o==="klasik")localStorage.setItem("pph-skin","aurora")}var s=localStorage.getItem("pph-skin")||"aurora";if(s!=="ceria")r.setAttribute("data-skin",s);
-    var m=localStorage.getItem("pph-mode")||"light";if(m==="light"||m==="dark")r.setAttribute("data-theme",m);}catch(e){}})();
+    var m=localStorage.getItem("pph-mode")||"light";if(m==="light"||m==="dark")r.setAttribute("data-theme",m);if(localStorage.getItem("pph-anim")==="off")r.classList.add("no-anim");}catch(e){}})();
 </script>
 <style>
 /* ===== header KaPak ===== */
@@ -667,7 +667,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 .kp-chip-soft:empty{display:none}
 .kp-nav{position:relative}
 .kp-nav .tab[aria-selected="true"]{box-shadow:inset 0 3px 0 var(--c-yellow),0 -6px 16px rgba(0,0,0,.12)}
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .kp-coin1{animation:kpBob 5s ease-in-out infinite;transform-origin:center}
   .kp-coins{animation:kpBob 7s ease-in-out infinite reverse}
   .kp-spark path{animation:kpTw 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -732,7 +732,7 @@ details.kop summary{color:var(--c-blue);font-weight:800}
 .kp-hcard.last{border-color:var(--acc);border-width:2px}
 @keyframes kpFade{from{opacity:0}to{opacity:1}}
 @keyframes kpRise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.kp-home,.kp-hcard{animation:none}.kp-fab,.kp-hcard{transition:none}}
+@media not all{.kp-home,.kp-hcard{animation:none}.kp-fab,.kp-hcard{transition:none}}
 @media (max-width:640px){.kp-curt b{font-size:1.05rem}.kp-curb{padding:8px 12px 8px 10px;font-size:.82rem}.kp-curb span{display:none}.kp-curb::after{content:"Menu"}
   .kp-hgrid{grid-template-columns:minmax(0,1fr)}.kp-hcard{padding:13px 40px 13px 13px}.kp-hic{width:46px;height:46px;border-radius:13px}.kp-fab{padding:12px 16px 12px 13px}}
 body.kp-lock{overflow:hidden}
@@ -844,7 +844,7 @@ body.kp-lock{overflow:hidden}
   <div class="sb-f sb-s"><label for="sign-kota">Tempat</label><input type="text" class="txt" id="sign-kota"></div>
           <p class="ttd-note">Dipakai di semua kertas kerja yang di-print.</p>
         </div></div>
-      <div class="tema-wrap"><button class="kp-act" id="tema-open" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.2-2.2 1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10.5" cy="7" r="1.4" fill="currentColor"/><circle cx="15" cy="7.5" r="1.4" fill="currentColor"/></svg><span class="kp-lab">Tema</span></button><div class="tema-pop" id="tema-pop" hidden><h3>Tema warna</h3><div class="skins" role="radiogroup" aria-label="Tema warna"><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="aurora"><span class="sw"><i style="background:#020617"></i><i style="background:#3b82f6"></i><i style="background:#8b5cf6"></i><i style="background:#ec4899"></i></span>Aurora (malam)</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="ceria"><span class="sw"><i style="background:#e60012"></i><i style="background:#0098d8"></i><i style="background:#ffc400"></i><i style="background:#00a650"></i></span>Ceria</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="klasik"><span class="sw"><i style="background:#1f4e78"></i><i style="background:#2f6fa8"></i><i style="background:#d4ad2f"></i><i style="background:#3c8d6e"></i></span>Klasik (navy)</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="laut"><span class="sw"><i style="background:#0077b6"></i><i style="background:#00a6a6"></i><i style="background:#ffd166"></i><i style="background:#ef476f"></i></span>Laut</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="hutan"><span class="sw"><i style="background:#2d6a4f"></i><i style="background:#bc6c25"></i><i style="background:#e9c46a"></i><i style="background:#bc4749"></i></span>Hutan</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="senja"><span class="sw"><i style="background:#7b2cbf"></i><i style="background:#f26b00"></i><i style="background:#ffb703"></i><i style="background:#2a9d8f"></i></span>Senja</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="permen"><span class="sw"><i style="background:#d6337f"></i><i style="background:#6c63ff"></i><i style="background:#ffbe0b"></i><i style="background:#2ec4b6"></i></span>Permen</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="mono"><span class="sw"><i style="background:#26282f"></i><i style="background:#4b5563"></i><i style="background:#9ca3af"></i><i style="background:#d1d5db"></i></span>Monokrom</button></div><h3>Mode</h3><div class="modes" role="radiogroup" aria-label="Mode tampilan"><button type="button" role="radio" aria-checked="false" data-mode="auto">Otomatis</button><button type="button" role="radio" aria-checked="false" data-mode="light">Terang</button><button type="button" role="radio" aria-checked="false" data-mode="dark">Gelap</button></div><p class="tema-note">Aurora selalu tampil gelap. Pilih tema lain untuk mode terang.</p></div></div>
+      <div class="tema-wrap"><button class="kp-act" id="tema-open" type="button" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.2-2.2 1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.4" fill="currentColor"/><circle cx="10.5" cy="7" r="1.4" fill="currentColor"/><circle cx="15" cy="7.5" r="1.4" fill="currentColor"/></svg><span class="kp-lab">Tema</span></button><div class="tema-pop" id="tema-pop" hidden><h3>Tema warna</h3><div class="skins" role="radiogroup" aria-label="Tema warna"><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="aurora"><span class="sw"><i style="background:#020617"></i><i style="background:#3b82f6"></i><i style="background:#8b5cf6"></i><i style="background:#ec4899"></i></span>Aurora (malam)</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="ceria"><span class="sw"><i style="background:#e60012"></i><i style="background:#0098d8"></i><i style="background:#ffc400"></i><i style="background:#00a650"></i></span>Ceria</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="klasik"><span class="sw"><i style="background:#1f4e78"></i><i style="background:#2f6fa8"></i><i style="background:#d4ad2f"></i><i style="background:#3c8d6e"></i></span>Klasik (navy)</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="laut"><span class="sw"><i style="background:#0077b6"></i><i style="background:#00a6a6"></i><i style="background:#ffd166"></i><i style="background:#ef476f"></i></span>Laut</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="hutan"><span class="sw"><i style="background:#2d6a4f"></i><i style="background:#bc6c25"></i><i style="background:#e9c46a"></i><i style="background:#bc4749"></i></span>Hutan</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="senja"><span class="sw"><i style="background:#7b2cbf"></i><i style="background:#f26b00"></i><i style="background:#ffb703"></i><i style="background:#2a9d8f"></i></span>Senja</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="permen"><span class="sw"><i style="background:#d6337f"></i><i style="background:#6c63ff"></i><i style="background:#ffbe0b"></i><i style="background:#2ec4b6"></i></span>Permen</button><button type="button" class="skin-opt" role="radio" aria-checked="false" data-skin="mono"><span class="sw"><i style="background:#26282f"></i><i style="background:#4b5563"></i><i style="background:#9ca3af"></i><i style="background:#d1d5db"></i></span>Monokrom</button></div><h3>Mode</h3><div class="modes" role="radiogroup" aria-label="Mode tampilan"><button type="button" role="radio" aria-checked="false" data-mode="auto">Otomatis</button><button type="button" role="radio" aria-checked="false" data-mode="light">Terang</button><button type="button" role="radio" aria-checked="false" data-mode="dark">Gelap</button></div><h3>Animasi</h3><div class="modes anim-modes" role="radiogroup" aria-label="Animasi"><button type="button" role="radio" aria-checked="true" data-anim="on">Nyala</button><button type="button" role="radio" aria-checked="false" data-anim="off">Mati</button></div><p class="tema-note">Aurora selalu tampil gelap. Pilih tema lain untuk mode terang.</p></div></div>
       <div class="kp-set-wrap"><button class="kp-act kp-set-btn" id="set-open" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="set-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.4 7.4 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.4 7.4 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span class="kp-lab">Pengaturan</span><i class="kp-dot" id="set-dot" hidden title="Nama penandatangan belum diisi"></i><svg class="kp-set-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="kp-set-menu" id="set-menu" role="menu" aria-labelledby="set-open" hidden><p class="kp-set-h">Pengaturan</p><button type="button" role="menuitem" class="kp-sitem" data-act="arsip"><span class="kp-si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5 4.6 4h14.8L21 7.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5Z"/><path d="M3 8h18M9.5 12h5"/></svg></span><span class="kp-stx"><b>Arsip</b><small id="kp-s-arsip">Simpan dan buka lagi pekerjaan</small></span></button><button type="button" role="menuitem" class="kp-sitem" data-act="tema"><span class="kp-si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1-.2-2.2 1-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="11" cy="7.5" r="1.2"/><circle cx="15.5" cy="8.5" r="1.2"/></svg></span><span class="kp-stx"><b>Tema</b><small id="kp-s-tema">Warna tampilan dan mode terang/gelap</small></span></button><button type="button" role="menuitem" class="kp-sitem" data-act="tentang"><span class="kp-si"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.01"/></svg></span><span class="kp-stx"><b>Tentang</b><small id="kp-s-tentang">Versi aplikasi dan pembuat</small></span></button></div></div>
     </div>
@@ -4631,7 +4631,8 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
 :root[data-skin="aurora"] .kp-sitem:hover,:root[data-skin="aurora"] .kp-sitem:focus-visible{background:rgba(148,163,184,.1)}
 :root[data-skin="aurora"] .kp-si{background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(139,92,246,.22));color:#c7d2fe;border:1px solid rgba(129,140,248,.25)}
 :root[data-skin="aurora"] .kp-stx b{font:600 .9rem var(--f-body)}
-:root[data-skin="aurora"] .tema-pop .modes,:root[data-skin="aurora"] .tema-pop h3:has(+ .modes){display:none}
+:root[data-skin="aurora"] .tema-pop .modes:not(.anim-modes),:root[data-skin="aurora"] .tema-pop h3:has(+ .modes:not(.anim-modes)){display:none}
+.tema-pop .anim-modes{margin-bottom:6px}
 .tema-note{display:none;margin:8px 4px 2px;font-size:.76rem;color:var(--muted)}
 :root[data-skin="aurora"] .tema-note{display:block}
 :root[data-skin="aurora"] .arsip-ov{background:rgba(2,6,23,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
@@ -4700,7 +4701,7 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
   :root[data-skin="aurora"] .kp-curt b{font-size:1.1rem}
   :root[data-skin="aurora"] .kp-ask{padding-left:14px}.kp-ask input{font-size:.95rem!important}.kp-ask-go{width:42px;height:42px}
   .kp-sug{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}.kp-sug::-webkit-scrollbar{display:none}.kp-sug button{flex:none}}
-@media (prefers-reduced-motion:reduce){:root[data-skin="aurora"] .btn{transition:none}}
+@media not all{:root[data-skin="aurora"] .btn{transition:none}}
 @media print{:root[data-skin="aurora"] body::before{display:none}}
 :root[data-skin="aurora"] .kp-grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
 </style>
@@ -4765,7 +4766,7 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
 :root[data-skin="aurora"] .result.bump .big{animation:auBump .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes auBump{0%{transform:scale(1)}40%{transform:scale(1.05)}100%{transform:scale(1)}}
 
-@media (prefers-reduced-motion:reduce){
+@media not all{
   .au-blobs i,.kp-bot-b,.kp-bot-dots i,.kp-bot-t.typing::after,:root[data-skin="aurora"] .kp-grad,:root[data-skin="aurora"] #kp-hai::before,:root[data-skin="aurora"] .kp-heb::before,
   :root[data-skin="aurora"] .kp-ask-go,:root[data-skin="aurora"] .kp-fab.on,:root[data-skin="aurora"] .kp-hcard,:root[data-skin="aurora"] .kp-hhead,:root[data-skin="aurora"] .kp-ask,:root[data-skin="aurora"] .kp-sug,
   :root[data-skin="aurora"] .kp-bot-av svg,:root[data-skin="aurora"] .result.bump .big{animation:none!important}
@@ -4776,7 +4777,7 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
 <script>
 (function(){
   const home=document.getElementById("kp-home");if(!home)return;
-  const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const RM=()=>document.documentElement.classList.contains("no-anim");
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   /* avatar = logo KaPak */
   const av=document.getElementById("kp-bot-av"),logo=document.querySelector(".kp-logo");
@@ -4791,7 +4792,7 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
     const terakhir=(document.getElementById("kp-cur-n")||{}).textContent||"";
     const m1=sapa()+"! Sebentar, saya siapkan kalkulatornya dulu… ☕";
     const m2="Siap! Mau menghitung apa? Ketik di kolom cari, atau pilih menu di bawah."+(terakhir?" Terakhir Anda membuka "+terakhir+".":"");
-    if(RM){D.hidden=true;T.classList.remove("typing");T.textContent=m2;return}
+    if(RM()){D.hidden=true;T.classList.remove("typing");T.textContent=m2;return}
     T.textContent="";D.hidden=false;await wait(900);if(id!==run)return;D.hidden=true;
     if(!await ketik(m1,id))return;await wait(1100);if(id!==run)return;
     T.textContent="";D.hidden=false;await wait(700);if(id!==run)return;D.hidden=true;await ketik(m2,id)}
@@ -4800,12 +4801,12 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
   if(heb){const s=document.createElement("span");s.className="kp-rot";s.textContent=heb.textContent;heb.textContent="";heb.appendChild(s);rot=s}
   function daftar(){const L=["KaPak · Kalkulator Pajak"];const k=document.getElementById("kp-kmk"),v=document.getElementById("kp-ver");
     if(k&&k.textContent.trim())L.push(k.textContent.trim());if(v&&v.textContent.trim())L.push(v.textContent.trim());L.push("Baru: PPh 21 pesangon & JHT");return L}
-  function putar(){if(!rot||RM)return;clearInterval(timer);ri=0;rot.textContent=daftar()[0];
+  function putar(){if(!rot||RM())return;clearInterval(timer);ri=0;rot.textContent=daftar()[0];
     timer=setInterval(()=>{if(home.hidden){clearInterval(timer);return}const L=daftar();ri=(ri+1)%L.length;rot.classList.add("out");
       setTimeout(()=>{rot.textContent=L[ri];rot.classList.remove("out")},450)},3200)}
   /* placeholder kolom cari yang mengetik sendiri */
   const q=document.getElementById("kp-ask-q");let ph=0;
-  async function placeholder(){const id=++ph;if(!q||RM)return;const base="Cari kalkulator… misalnya ";const C=["PPh 21 karyawan","sanksi bunga STP","penyusutan bangunan","pesangon","PPh Badan"];let i=0;
+  async function placeholder(){const id=++ph;if(!q||RM())return;const base="Cari kalkulator… misalnya ";const C=["PPh 21 karyawan","sanksi bunga STP","penyusutan bangunan","pesangon","PPh Badan"];let i=0;
     while(id===ph&&!home.hidden){const w=C[i++%C.length];
       for(let j=0;j<=w.length;j++){if(id!==ph||document.activeElement===q)break;q.placeholder=base+w.slice(0,j);await wait(55)}
       await wait(1600);for(let j=w.length;j>=0;j--){if(id!==ph||document.activeElement===q)break;q.placeholder=base+w.slice(0,j);await wait(25)}
@@ -4815,12 +4816,13 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
   function saatTutup(){run++;ph++;clearInterval(timer);if(q)q.placeholder="Cari kalkulator… misalnya PPh 21, sanksi, penyusutan"}
   new MutationObserver(()=>{home.hidden?saatTutup():saatBuka()}).observe(home,{attributes:true,attributeFilter:["hidden"]});
   if(!home.hidden)saatBuka();
+  document.addEventListener("kp-anim",()=>{if(!home.hidden){saatTutup();saatBuka()}});
   /* kartu halaman muncul saat digulir */
-  if(!RM&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
+  if(!RM()&&"IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
     const pasang=()=>document.querySelectorAll("section.card:not(.au-reveal),.sumcard:not(.au-reveal)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)return;el.classList.add("au-reveal");io.observe(el)});
     pasang();document.addEventListener("click",e=>{if(e.target.closest("[data-go],.tab"))setTimeout(pasang,60)});}
   /* angka hasil "melompat" saat berubah */
-  if(!RM)document.querySelectorAll(".result .big").forEach(b=>{let last=b.textContent;new MutationObserver(()=>{if(b.textContent===last)return;last=b.textContent;const r=b.closest(".result");r.classList.remove("bump");void r.offsetWidth;r.classList.add("bump")}).observe(b,{childList:true,characterData:true,subtree:true})});
+  if(!RM())document.querySelectorAll(".result .big").forEach(b=>{let last=b.textContent;new MutationObserver(()=>{if(b.textContent===last)return;last=b.textContent;const r=b.closest(".result");r.classList.remove("bump");void r.offsetWidth;r.classList.add("bump")}).observe(b,{childList:true,characterData:true,subtree:true})});
 })();
 </script>
 <style id="robo-css">
@@ -4842,7 +4844,7 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
   const home=document.getElementById("kp-home"),av=document.getElementById("kp-bot-av"),bot=document.getElementById("kp-bot");
   if(!home||!av||!bot)return;
   const SRC="lib/three.min.js";
-  const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const RM=()=>document.documentElement.classList.contains("no-anim");
   function muat(){return new Promise((ok,no)=>{if(window.THREE)return ok(window.THREE);if(!SRC)return no();const s=document.createElement("script");s.src=SRC;s.async=true;s.onload=()=>window.THREE?ok(window.THREE):no();s.onerror=no;document.head.appendChild(s)})}
   function webgl(){try{const c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")))}catch(e){return false}}
   if(!webgl())return;
@@ -4915,51 +4917,63 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
     let t0=performance.now(),greetAt=-99,jumpAt=-99,waveUntil=-1,nextBlink=1.8,nextPress=.8,pressed=null,pressAt=0,run=false,raf=0,tgt={x:0,y:0},textTimer=null;
     const now=()=>(performance.now()-t0)/1000;
     const elastic=x=>x<=0?0:x>=1?1:Math.pow(2,-9*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
-    function tampil(str,lama){clearInterval(textTimer);mode="text";teks="";let i=0;
+    function tampil(str,lama){clearInterval(textTimer);if(RM()){mode="face";happy=0;frame();return}mode="text";teks="";let i=0;
       textTimer=setInterval(()=>{teks=str.slice(0,++i);if(i>=str.length){clearInterval(textTimer);setTimeout(()=>{if(teks===str){mode="face";happy=1;setTimeout(()=>happy=0,1400)}},lama||900)}},110)}
-    function sambut(){greetAt=now();waveUntil=greetAt+3.4;happy=0;mode="face";setTimeout(()=>tampil("HALO!",1000),550);if(RM)frame()}
+    function sambut(){greetAt=now();waveUntil=greetAt+3.4;happy=0;mode="face";setTimeout(()=>tampil("HALO!",1000),550);if(RM())frame()}
     const SAPA=["Tip: ketik di kolom cari untuk menemukan kalkulator lebih cepat.","Isian berwarna kuning bisa diubah; angka lainnya dihitung otomatis.","Semua isian tersimpan otomatis di perangkat ini.","Hasil bisa dicetak ke PDF, Word, atau Excel.","Simpan pekerjaan lewat Pengaturan → Arsip agar bisa dibuka lagi."];
     const LAYAR=["Rp!","1+1=2","PPh?","%","OK!"];let si=0;
     function ketuk(){jumpAt=now();waveUntil=jumpAt+1.8;tampil(LAYAR[Math.floor(Math.random()*LAYAR.length)],600);
       const T2=document.getElementById("kp-bot-t");if(T2&&!T2.classList.contains("typing")){T2.textContent=SAPA[si++%SAPA.length]}
-      if(RM)frame()}
+      if(RM())frame()}
     box.addEventListener("click",ketuk);
     box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ketuk()}});
     window.addEventListener("pointermove",e=>{tgt.x=(e.clientX/innerWidth-.5)*2;tgt.y=(e.clientY/innerHeight-.5)*2},{passive:true});
 
     function frame(){const t=now();
       /* masuk: membesar memantul sambil berputar */
-      const g=Math.min(1,(t-greetAt)/1.1),e=RM?1:elastic(g);
+      const g=RM()?1:Math.min(1,(t-greetAt)/1.1),e=RM()?1:elastic(g);
       root.scale.setScalar(.001+.999*e);root.rotation.y=(1-Math.min(1,g*1.4))*-Math.PI*1.2;
-      const bob=RM?0:Math.sin(t*1.7)*.07;
+      const bob=RM()?0:Math.sin(t*1.7)*.07;
       const jt=t-jumpAt,jump=jt>=0&&jt<.6?Math.sin(jt/.6*Math.PI)*.45:0;
       root.position.y=bob+jump+(1-Math.min(1,g*1.6))*.8;
       shadow.material.opacity=.85-(bob+jump)*1.1;shadow.scale.setScalar(1-(bob+jump)*.35);
       /* menoleh ke arah kursor */
       look.x+=(tgt.x-look.x)*.08;look.y+=(tgt.y-look.y)*.08;
-      bodyG.rotation.y+=(look.x*.45-bodyG.rotation.y)*.08;bodyG.rotation.x+=(look.y*.16-bodyG.rotation.x)*.08;bodyG.rotation.z=RM?0:Math.sin(t*1.1)*.03;
+      bodyG.rotation.y+=(look.x*.45-bodyG.rotation.y)*.08;bodyG.rotation.x+=(look.y*.16-bodyG.rotation.x)*.08;bodyG.rotation.z=RM()?0:Math.sin(t*1.1)*.03;
       /* melambai */
-      if(t<waveUntil&&!RM){armR.rotation.z=2.5+Math.sin(t*11)*.45;armR.rotation.x=-.2}else{armR.rotation.z+=(.25+Math.sin(t*1.7)*.06-armR.rotation.z)*.12;armR.rotation.x*=.9}
-      armL.rotation.z=-.25-(RM?0:Math.sin(t*1.7+1)*.06);
+      if(t<waveUntil&&!RM()){armR.rotation.z=2.5+Math.sin(t*11)*.45;armR.rotation.x=-.2}else{armR.rotation.z+=(.25+Math.sin(t*1.7)*.06-armR.rotation.z)*.12;armR.rotation.x*=.9}
+      armL.rotation.z=-.25-(RM()?0:Math.sin(t*1.7+1)*.06);
       /* berkedip */
-      if(!RM&&t>nextBlink){const b=t-nextBlink;blink=b<.08?b/.08:b<.16?1-(b-.08)/.08:0;if(b>.16){blink=0;nextBlink=t+2.2+Math.random()*3}}
+      if(!RM()&&t>nextBlink){const b=t-nextBlink;blink=b<.08?b/.08:b<.16?1-(b-.08)/.08:0;if(b>.16){blink=0;nextBlink=t+2.2+Math.random()*3}}
       /* tombol ditekan acak */
-      if(!RM&&t>nextPress){pressed=btn[Math.floor(Math.random()*btn.length)];pressAt=t;nextPress=t+.7+Math.random()*1.2}
+      if(!RM()&&t>nextPress){pressed=btn[Math.floor(Math.random()*btn.length)];pressAt=t;nextPress=t+.7+Math.random()*1.2}
       btn.forEach(b=>{const on=b===pressed&&t-pressAt<.22;b.position.z+=((on?b.userData.z-.045:b.userData.z)-b.position.z)*.35;b.material.emissiveIntensity+=((on?.9:.08)-b.material.emissiveIntensity)*.3});
-      bulbM.emissiveIntensity=RM?1.2:1+Math.sin(t*4)*.6;
+      bulbM.emissiveIntensity=RM()?1.2:1+Math.sin(t*4)*.6;
       gambar(t);ren.render(scene,cam)}
     function loop(){if(!run)return;frame();raf=requestAnimationFrame(loop)}
-    function mulai(){if(run)return;resize();if(RM){frame();return}run=true;raf=requestAnimationFrame(loop)}
+    function mulai(){if(run)return;resize();if(RM()){frame();return}run=true;raf=requestAnimationFrame(loop)}
     function henti(){run=false;cancelAnimationFrame(raf)}
     function resize(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
-    window.addEventListener("resize",()=>{resize();if(RM)frame()});
+    window.addEventListener("resize",()=>{resize();if(RM())frame()});
     document.addEventListener("visibilitychange",()=>{if(document.hidden)henti();else if(!home.hidden)mulai()});
     new MutationObserver(()=>{if(home.hidden)henti();else{mulai();sambut()}}).observe(home,{attributes:true,attributeFilter:["hidden"]});
     bot.classList.add("has3d");box.tabIndex=0;
     if(!home.hidden){mulai();sambut()}
+    document.addEventListener("kp-anim",()=>{henti();if(!home.hidden){mulai();sambut()}});
     window.__kpRobo={sambut,ketuk,frame};
   }
 })();
+</script>
+<style id="noanim-css">
+:root.no-anim *,:root.no-anim *::before,:root.no-anim *::after{animation:none!important;transition:none!important}
+:root.no-anim .au-reveal{opacity:1!important;transform:none!important;filter:none!important}
+</style>
+<script>
+(function(){const r=document.documentElement,pop=document.getElementById("tema-pop");if(!pop)return;
+  const sinkron=()=>{const off=r.classList.contains("no-anim");pop.querySelectorAll("[data-anim]").forEach(b=>b.setAttribute("aria-checked",String((b.dataset.anim==="off")===off)))};
+  pop.querySelectorAll("[data-anim]").forEach(b=>b.addEventListener("click",()=>{const off=b.dataset.anim==="off";
+    try{localStorage.setItem("pph-anim",off?"off":"on")}catch(e){}r.classList.toggle("no-anim",off);sinkron();document.dispatchEvent(new Event("kp-anim"))}));
+  sinkron()})();
 </script>
 </body>
 </html>
