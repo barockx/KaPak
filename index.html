@@ -834,7 +834,7 @@ body.kp-lock{overflow:hidden}
 <rect x="40" y="44" width="10" height="9" rx="3" style="fill:var(--c-red)"/>
 <path d="M43 48.5h4M43 46.8h4" stroke="#fff" stroke-width="1.4" stroke-linecap="round" transform="translate(0 1.2)"/>
 </svg><div class="kp-word"><b>Ka<span>Pak</span></b><small>Kalkulator Pajak</small></div></div>
-    <div class="kp-acts">
+    <div class="kp-hrobo" id="kp-hrobo"></div><div class="kp-acts">
       <button class="kp-act" id="arsip-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 4.6 4h14.8L21 7.5V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 8h18M9.5 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="kp-lab">Arsip</span><span class="kp-cnt" id="arsip-count"></span></button>
       <div class="kp-pop-wrap"><button class="kp-act" id="ttd-open" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ttd-pop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5 4 4L9 19H5v-4l9.5-9.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="kp-lab" id="ttd-lab">Penandatangan</span><i class="kp-dot" id="ttd-dot" title="Nama penandatangan belum diisi"></i></button>
         <div class="tema-pop ttd-pop" id="ttd-pop" hidden><h3>Penandatangan hasil print</h3>
@@ -4892,6 +4892,12 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
     /* kaki */
     for(const s of [-1,1]){const l=new T.Mesh(new T.CylinderGeometry(.07,.07,.26,12),dark);l.position.set(s*.38,-1.13,0);bodyG.add(l);
       const f=rbox(.36,.14,.4,.06,dark);f.position.set(s*.38,-1.3,.05);bodyG.add(f)}
+    /* api pendorong: menyala saat terbang dan melayang di header */
+    const jet=new T.Group();bodyG.add(jet);const jets=[];
+    const jm=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,blending:T.AdditiveBlending,depthWrite:false});
+    for(const s of [-1,1]){const o=new T.Mesh(new T.ConeGeometry(.15,.62,20,1,true),jm(0x60a5fa,.7));o.rotation.x=Math.PI;o.position.set(s*.38,-1.68,.05);jet.add(o);
+      const i=new T.Mesh(new T.ConeGeometry(.07,.36,14,1,true),jm(0xe0f2fe,.95));i.rotation.x=Math.PI;i.position.set(s*.38,-1.55,.05);jet.add(i);jets.push(o,i)}
+    jet.visible=false;
     /* bayangan */
     const sc=document.createElement("canvas");sc.width=sc.height=128;const sx=sc.getContext("2d");const gr=sx.createRadialGradient(64,64,4,64,64,62);
     gr.addColorStop(0,"rgba(99,102,241,.55)");gr.addColorStop(1,"rgba(99,102,241,0)");sx.fillStyle=gr;sx.fillRect(0,0,128,128);
@@ -4915,34 +4921,73 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
 
     /* kendali animasi */
     let t0=performance.now(),greetAt=-99,jumpAt=-99,waveUntil=-1,nextBlink=1.8,nextPress=.8,pressed=null,pressAt=0,run=false,raf=0,tgt={x:0,y:0},textTimer=null;
+    let state="home",fly=null,landAt=-99,nextWave=12,lastRect=null,slotIn=true;
+    const slot=document.getElementById("kp-hrobo"),homeBox=box.parentNode;
+    const flyer=document.createElement("div");flyer.className="kp-fly";flyer.hidden=true;flyer.setAttribute("aria-hidden","true");document.body.appendChild(flyer);
     const now=()=>(performance.now()-t0)/1000;
     const elastic=x=>x<=0?0:x>=1?1:Math.pow(2,-9*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
+    const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
     function tampil(str,lama){clearInterval(textTimer);if(RM()){mode="face";happy=0;frame();return}mode="text";teks="";let i=0;
       textTimer=setInterval(()=>{teks=str.slice(0,++i);if(i>=str.length){clearInterval(textTimer);setTimeout(()=>{if(teks===str){mode="face";happy=1;setTimeout(()=>happy=0,1400)}},lama||900)}},110)}
-    function sambut(){greetAt=now();waveUntil=greetAt+3.4;happy=0;mode="face";setTimeout(()=>tampil("HALO!",1000),550);if(RM())frame()}
+    function sambut(){greetAt=now();waveUntil=greetAt+3.4;happy=0;mode="face";setTimeout(()=>{if(state==="home")tampil("HALO!",1000)},550);if(RM())frame()}
     const SAPA=["Tip: ketik di kolom cari untuk menemukan kalkulator lebih cepat.","Isian berwarna kuning bisa diubah; angka lainnya dihitung otomatis.","Semua isian tersimpan otomatis di perangkat ini.","Hasil bisa dicetak ke PDF, Word, atau Excel.","Simpan pekerjaan lewat Pengaturan → Arsip agar bisa dibuka lagi."];
     const LAYAR=["Rp!","1+1=2","PPh?","%","OK!"];let si=0;
-    function ketuk(){jumpAt=now();waveUntil=jumpAt+1.8;tampil(LAYAR[Math.floor(Math.random()*LAYAR.length)],600);
-      const T2=document.getElementById("kp-bot-t");if(T2&&!T2.classList.contains("typing")){T2.textContent=SAPA[si++%SAPA.length]}
-      if(RM())frame()}
+    function ketuk(){if(state==="fly")return;jumpAt=now();waveUntil=jumpAt+1.8;tampil(LAYAR[Math.floor(Math.random()*LAYAR.length)],600);
+      const T2=document.getElementById("kp-bot-t");if(state==="home"&&T2&&!T2.classList.contains("typing")){T2.textContent=SAPA[si++%SAPA.length]}
+      if(RM())frame();else mulai()}
     box.addEventListener("click",ketuk);
     box.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ketuk()}});
     window.addEventListener("pointermove",e=>{tgt.x=(e.clientX/innerWidth-.5)*2;tgt.y=(e.clientY/innerHeight-.5)*2},{passive:true});
 
+    /* pindah tempat: menu utama -> terbang -> header */
+    function pindah(p){if(box.parentNode!==p)p.appendChild(box)}
+    function dock(){flyer.hidden=true;flyer.style.transform="";if(slot)pindah(slot);state="dock";fly=null;landAt=now();nextWave=landAt+8;
+      box.setAttribute("aria-label","Robot kalkulator KaPak melayang di header");resize();if(RM())frame();else mulai()}
+    function terbang(){if(!slot||RM()||!lastRect||!lastRect.width){dock();return}
+      const r=lastRect;flyer.style.left=r.left+"px";flyer.style.top=r.top+"px";flyer.style.width=r.width+"px";flyer.style.height=r.height+"px";flyer.style.transform="";
+      flyer.hidden=false;pindah(flyer);state="fly";fly={t:now(),from:r,dur:1.45};mode="text";teks="GO!";happy=0;mulai()}
+    function keMenu(){flyer.hidden=true;pindah(homeBox);state="home";box.setAttribute("aria-label","Robot kalkulator KaPak melambaikan tangan");resize();mulai();sambut()}
+
     function frame(){const t=now();
-      /* masuk: membesar memantul sambil berputar */
-      const g=RM()?1:Math.min(1,(t-greetAt)/1.1),e=RM()?1:elastic(g);
-      root.scale.setScalar(.001+.999*e);root.rotation.y=(1-Math.min(1,g*1.4))*-Math.PI*1.2;
-      const bob=RM()?0:Math.sin(t*1.7)*.07;
-      const jt=t-jumpAt,jump=jt>=0&&jt<.6?Math.sin(jt/.6*Math.PI)*.45:0;
-      root.position.y=bob+jump+(1-Math.min(1,g*1.6))*.8;
-      shadow.material.opacity=.85-(bob+jump)*1.1;shadow.scale.setScalar(1-(bob+jump)*.35);
-      /* menoleh ke arah kursor */
-      look.x+=(tgt.x-look.x)*.08;look.y+=(tgt.y-look.y)*.08;
-      bodyG.rotation.y+=(look.x*.45-bodyG.rotation.y)*.08;bodyG.rotation.x+=(look.y*.16-bodyG.rotation.x)*.08;bodyG.rotation.z=RM()?0:Math.sin(t*1.1)*.03;
-      /* melambai */
-      if(t<waveUntil&&!RM()){armR.rotation.z=2.5+Math.sin(t*11)*.45;armR.rotation.x=-.2}else{armR.rotation.z+=(.25+Math.sin(t*1.7)*.06-armR.rotation.z)*.12;armR.rotation.x*=.9}
-      armL.rotation.z=-.25-(RM()?0:Math.sin(t*1.7+1)*.06);
+      if(state==="home"&&!home.hidden){const r=box.getBoundingClientRect();if(r.width)lastRect=r}
+      let bob=0,jump=0;const jt=t-jumpAt;jump=jt>=0&&jt<.6?Math.sin(jt/.6*Math.PI)*.45:0;
+      if(state==="fly"){
+        const p=Math.min(1,(t-fly.t)/fly.dur),s=ease(p),a=fly.from,b=slot.getBoundingClientRect();
+        const x0=a.left+a.width/2,y0=a.top+a.height/2,x2=b.left+b.width/2,y2=b.top+b.height/2,x1=(x0+x2)/2+Math.sign(x2-x0||1)*80,y1=Math.min(y0,y2)-170;
+        const x=(1-s)*(1-s)*x0+2*(1-s)*s*x1+s*s*x2,y=(1-s)*(1-s)*y0+2*(1-s)*s*y1+s*s*y2,sc=1+(b.width/a.width-1)*s;
+        flyer.style.transform=`translate(${x-x0}px,${y-y0}px) scale(${sc})`;
+        root.scale.setScalar(1);root.position.set(0,Math.sin(t*14)*.03,0);root.rotation.y=Math.sin(p*Math.PI*2)*.7;
+        const dir=Math.sign(x2-x0||1);bodyG.rotation.z=-dir*.42*Math.sin(p*Math.PI);bodyG.rotation.x=.25*Math.sin(p*Math.PI);bodyG.rotation.y*=.9;
+        armR.rotation.z=2.75+Math.sin(t*9)*.12;armL.rotation.z=-2.75-Math.sin(t*9)*.12;armR.rotation.x=armL.rotation.x=0;
+        jet.visible=true;jets.forEach((j,i)=>{const f=1.25+Math.sin(t*40+i)*.25;j.scale.set(1,f,1)});
+        shadow.visible=false;if(p>.55&&mode==="text"){mode="face";happy=1}
+        if(p>=1){happy=0;dock()}
+      }else if(state==="dock"){
+        /* melayang-layang di header */
+        const lt=t-landAt,land=lt<.7?Math.sin(lt/.7*Math.PI)*Math.exp(-lt*3):0;
+        bob=Math.sin(t*1.5)*.14;root.scale.set(1+land*.18,1-land*.22,1);root.rotation.y*=.9;
+        root.position.set(Math.sin(t*.55)*.12,bob+jump,0);
+        jet.visible=true;jets.forEach((j,i)=>{const f=.75+Math.sin(t*34+i*1.7)*.18+Math.max(0,-Math.cos(t*1.5))*.25;j.scale.set(1,f,1)});
+        shadow.visible=false;
+        look.x+=(tgt.x-look.x)*.08;look.y+=(tgt.y-look.y)*.08;
+        bodyG.rotation.y+=(look.x*.5-bodyG.rotation.y)*.08;bodyG.rotation.x+=(look.y*.2-bodyG.rotation.x)*.08;bodyG.rotation.z=Math.sin(t*1.1)*.06;
+        if(t>nextWave){waveUntil=t+1.6;nextWave=t+10+Math.random()*8}
+        if(t<waveUntil){armR.rotation.z=2.5+Math.sin(t*11)*.45;armR.rotation.x=-.2}else{armR.rotation.z+=(.4+Math.sin(t*1.5)*.1-armR.rotation.z)*.12;armR.rotation.x*=.9}
+        armL.rotation.z=-.4-Math.sin(t*1.5+1)*.1;
+      }else{
+        /* di menu utama: masuk membesar memantul sambil berputar */
+        const g=RM()?1:Math.min(1,(t-greetAt)/1.1),e=RM()?1:elastic(g);
+        root.scale.setScalar(.001+.999*e);root.rotation.y=(1-Math.min(1,g*1.4))*-Math.PI*1.2;
+        bob=RM()?0:Math.sin(t*1.7)*.07;
+        root.position.set(0,bob+jump+(1-Math.min(1,g*1.6))*.8,0);
+        jet.visible=false;shadow.visible=true;
+        shadow.material.opacity=.85-(bob+jump)*1.1;shadow.scale.setScalar(1-(bob+jump)*.35);
+        look.x+=(tgt.x-look.x)*.08;look.y+=(tgt.y-look.y)*.08;
+        bodyG.rotation.y+=(look.x*.45-bodyG.rotation.y)*.08;bodyG.rotation.x+=(look.y*.16-bodyG.rotation.x)*.08;bodyG.rotation.z=RM()?0:Math.sin(t*1.1)*.03;
+        if(t<waveUntil&&!RM()){armR.rotation.z=2.5+Math.sin(t*11)*.45;armR.rotation.x=-.2}else{armR.rotation.z+=(.25+Math.sin(t*1.7)*.06-armR.rotation.z)*.12;armR.rotation.x*=.9}
+        armL.rotation.z=-.25-(RM()?0:Math.sin(t*1.7+1)*.06);
+      }
+      if(state==="dock"&&RM()){root.scale.setScalar(1);root.position.set(0,0,0);root.rotation.set(0,0,0);bodyG.rotation.set(0,0,0);armR.rotation.set(0,0,.4);armL.rotation.set(0,0,-.4);jets.forEach(j=>j.scale.set(1,.8,1))}
       /* berkedip */
       if(!RM()&&t>nextBlink){const b=t-nextBlink;blink=b<.08?b/.08:b<.16?1-(b-.08)/.08:0;if(b>.16){blink=0;nextBlink=t+2.2+Math.random()*3}}
       /* tombol ditekan acak */
@@ -4950,17 +4995,19 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
       btn.forEach(b=>{const on=b===pressed&&t-pressAt<.22;b.position.z+=((on?b.userData.z-.045:b.userData.z)-b.position.z)*.35;b.material.emissiveIntensity+=((on?.9:.08)-b.material.emissiveIntensity)*.3});
       bulbM.emissiveIntensity=RM()?1.2:1+Math.sin(t*4)*.6;
       gambar(t);ren.render(scene,cam)}
-    function loop(){if(!run)return;frame();raf=requestAnimationFrame(loop)}
-    function mulai(){if(run)return;resize();if(RM()){frame();return}run=true;raf=requestAnimationFrame(loop)}
+    const perlu=()=>!document.hidden&&(state==="fly"||(state==="home"&&!home.hidden)||(state==="dock"&&slotIn));
+    function loop(){if(!run)return;if(!perlu()){run=false;return}frame();raf=requestAnimationFrame(loop)}
+    function mulai(){resize();if(RM()){frame();return}if(run||!perlu())return;run=true;raf=requestAnimationFrame(loop)}
     function henti(){run=false;cancelAnimationFrame(raf)}
     function resize(){const w=box.clientWidth,h=box.clientHeight;if(!w||!h||(w===W&&h===H))return;W=w;H=h;ren.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix()}
     window.addEventListener("resize",()=>{resize();if(RM())frame()});
-    document.addEventListener("visibilitychange",()=>{if(document.hidden)henti();else if(!home.hidden)mulai()});
-    new MutationObserver(()=>{if(home.hidden)henti();else{mulai();sambut()}}).observe(home,{attributes:true,attributeFilter:["hidden"]});
-    bot.classList.add("has3d");box.tabIndex=0;
-    if(!home.hidden){mulai();sambut()}
-    document.addEventListener("kp-anim",()=>{henti();if(!home.hidden){mulai();sambut()}});
-    window.__kpRobo={sambut,ketuk,frame};
+    document.addEventListener("visibilitychange",()=>{if(document.hidden)henti();else mulai()});
+    if(slot&&"IntersectionObserver" in window)new IntersectionObserver(es=>{slotIn=es[es.length-1].isIntersecting;if(slotIn)mulai()}).observe(slot);
+    new MutationObserver(()=>{if(home.hidden){if(state==="home")terbang()}else if(state!=="home")keMenu();else{mulai();sambut()}}).observe(home,{attributes:true,attributeFilter:["hidden"]});
+    bot.classList.add("has3d");box.tabIndex=0;if(slot)document.documentElement.classList.add("kp-hasrobo");
+    if(!home.hidden){mulai();sambut()}else dock();
+    document.addEventListener("kp-anim",()=>{henti();if(state==="fly")dock();if(state==="home"&&!home.hidden){mulai();sambut()}else mulai()});
+    window.__kpRobo={sambut,ketuk,frame,terbang,dock,state:()=>state};
   }
 })();
 </script>
@@ -4975,5 +5022,15 @@ window.__exp={record,blocks,toDocx,toXlsx,exportTab};
     try{localStorage.setItem("pph-anim",off?"off":"on")}catch(e){}r.classList.toggle("no-anim",off);sinkron();document.dispatchEvent(new Event("kp-anim"))}));
   sinkron()})();
 </script>
+<style id="fly-css">
+/* ===== robot terbang ke header dan melayang di sana ===== */
+.kp-hrobo{display:none;flex:none;position:relative;z-index:3;width:104px;height:104px;margin:-18px 6px -26px auto}
+.kp-hasrobo .kp-hrobo{display:block}
+.kp-hrobo .kp-robo,.kp-fly .kp-robo{position:absolute;inset:0;display:block}
+.kp-fly{position:fixed;z-index:95;pointer-events:none;will-change:transform;transform-origin:50% 50%}
+.kp-fly[hidden]{display:none}
+@media (max-width:640px){.kp-hrobo{width:70px;height:70px;margin:-10px 2px -14px auto}}
+@media print{.kp-hrobo,.kp-fly{display:none!important}}
+</style>
 </body>
 </html>
