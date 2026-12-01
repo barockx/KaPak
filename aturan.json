@@ -1,7 +1,7 @@
 {
  "jenis": "pph-aturan",
- "versi": "2026.11.29",
- "tanggal": "2026-11-29",
+ "versi": "2026.12.01",
+ "tanggal": "2026-12-01",
  "sumber": "github.com/barockx/KaPak",
  "kmk": {
   "2021-11": {
@@ -307,6 +307,11 @@
   "2026-11": {
    "r": 1.02,
    "k": "52/MK/EF.2/2026",
+   "cek": true
+  },
+  "2026-12": {
+   "r": 1.05,
+   "k": "57/MK/EF.2/2026",
    "cek": true
   }
  },
